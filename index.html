@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="One-page website for a dental clinic in Macedonian with English and Albanian versions. Navy and warm taupe palette with a large smiling-patient photo, services, before and after sliders, patient reviews, about section, contact details with an appointment request form, privacy policy and terms.">
+<title>Dentalend Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#f7f4f1;--tint:#ece4e0;--navy:#03182b;--navy-2:#182430;--taupe:#9c8d87;
+  --ink:#03182b;--muted:#4e6473;--line:#ddd4cf;
+  --serif:"Noto Serif Display",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 18px/28px var(--sans);color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--taupe)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 80px}
+
+/* strip with proposal label (not part of the design) */
+.label{background:var(--tint);border-bottom:1px solid var(--line);padding:12px 0;font:500 14px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label .wrap{display:flex;justify-content:space-between;gap:24px}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:32px;height:96px}
+.logo{font:500 28px/32px var(--serif);white-space:nowrap}
+.logo img{display:block;height:56px;width:auto}
+.logo small{display:block;font:500 14px/20px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.links{display:flex;gap:32px;font-size:16px;font-weight:500}
+.links a{transition:color .15s}
+.links a:hover{color:var(--taupe)}
+.right{display:flex;align-items:center;gap:24px}
+.lang{display:flex;gap:4px}
+.lang button{border:1px solid transparent;background:none;padding:4px 8px;border-radius:4px;font:600 14px/20px var(--sans);color:inherit;transition:background-color .15s,color .15s}
+.lang button:hover{background:rgba(156,141,135,.25)}
+.lang button[aria-pressed="true"]{border-color:currentColor}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:4px;font:500 18px/24px var(--sans);border:1px solid var(--navy);background:var(--navy);color:#fff;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--navy-2)}
+.btn.sm{min-height:48px;padding:0 24px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--tint)}
+.dark .btn{background:#80766f;border-color:#80766f;color:#fff}
+.dark .btn:hover{background:#97897f;border-color:#97897f}
+.dark .btn.ghost{background:transparent;color:var(--surface);border-color:rgba(247,244,241,.5)}
+.dark .btn.ghost:hover{background:rgba(247,244,241,.12)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+
+/* shared type */
+h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.lead{max-width:52ch;color:var(--muted)}
+.dark .lead{color:rgba(247,244,241,.82)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid currentColor;padding-top:24px;margin-top:64px}
+.facts b{display:block;font:400 40px/48px var(--serif)}
+.facts span{display:block;font-size:16px;line-height:24px;color:var(--muted)}
+.dark .facts{border-color:rgba(247,244,241,.35)}
+.dark .facts span{color:rgba(247,244,241,.78)}
+
+.pick{background:var(--tint);border-bottom:1px solid var(--line);padding:12px 0;font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pick .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center}
+.pick .g{display:flex;gap:8px;align-items:center}
+.pick button{min-width:40px;min-height:40px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:4px;font:600 16px/20px var(--sans);transition:background-color .15s,color .15s}
+.pick button:hover{background:var(--line)}
+.pick button[aria-pressed="true"]{background:var(--navy);color:var(--surface)}
+.rating{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:16px;line-height:24px;color:rgba(247,244,241,.9)}
+.rating b{font:400 24px/28px var(--serif);color:var(--surface)}
+.stars{display:block;width:120px;height:20px;background:var(--surface);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cg id='s'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/g%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cg id='s'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/g%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/svg%3E") no-repeat}
+@media (max-width:768px){.pick .g{flex-wrap:wrap}}
+/* hero: bright photo across the whole width, white text */
+.hero{position:relative;background:var(--navy);color:var(--surface);overflow:hidden;min-height:900px;display:flex;flex-direction:column}
+.hero .photo{position:absolute;top:0;right:-150px;bottom:0;left:0;overflow:hidden}
+.hero .photo::before{content:"";position:absolute;top:-38px;left:min(calc(100% - 1961px),calc(50% - 1166px));width:2927px;height:938px;background:url(img/hero-wide3.jpg) 0 0/100% 100% no-repeat}
+.hero .wrap{position:relative;width:100%}
+.hero .logo small{color:rgba(247,244,241,.8)}
+.hero .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 120px;max-width:620px}
+.hero h1{font-size:72px;line-height:80px;max-width:560px;color:#fff}
+.hero h1 em{font-style:normal;font-weight:400}
+.hero .lead{margin-top:32px;color:#fff;max-width:54ch;white-space:pre-line}
+.contact h2,.card .desc{white-space:pre-line}
+.eyebrow{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:24px}
+.rating{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:16px;line-height:24px;color:#fff}
+.rating b{font:400 24px/28px var(--serif);color:#fff}
+.stars{background:#fff}
+.hero .btn.ghost{background:rgba(3,24,43,.35)}
+@media (max-width:900px){
+  .links{display:none}.wrap{padding:0 40px}
+  .hero{min-height:0}
+  .hero .photo::before{display:none}
+  .hero .photo{top:0;right:0;left:0;height:620px;bottom:auto;background-image:url(img/hero-wide.jpg);background-size:cover;background-repeat:no-repeat;background-position:70% 0}
+  .hero .body{padding:592px 0 80px;max-width:none}
+  .hero h1{font-size:64px;line-height:72px;max-width:none}
+}
+@media (max-width:768px){
+  .wrap{padding:0 20px}.nav{height:72px}.right .btn{display:none}
+  .logo{font-size:24px;line-height:28px}.logo small{display:none}.logo img{height:40px}
+  .hero{min-height:0}
+  .hero .photo{top:0;right:0;height:470px;bottom:auto;background-image:url(img/hero-wide.jpg);background-size:cover;background-repeat:no-repeat;background-position:66% 0}
+  .hero .body{padding:456px 0 56px}
+  .hero h1{font-size:48px;line-height:56px}
+  .facts{grid-template-columns:1fr;gap:20px}.hero .facts{grid-template-columns:1fr}
+  .cta-row .btn{width:100%;justify-content:center}
+}
+
+/* услуги */
+.services{background:var(--tint);padding:160px 0}
+.services .head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:64px}
+.services .tag{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.services h2{font:400 56px/64px var(--serif);max-width:800px}
+.services .note{max-width:360px;color:var(--muted);font-size:18px;line-height:28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;min-height:376px;display:flex;flex-direction:column;transition:background-color .15s,border-color .15s}
+.card:hover{background:#fbf9f7;border-color:var(--taupe)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card .ph{width:160px;height:120px;border-radius:4px;background:#d8cdc8;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px;display:flex;align-items:flex-end}
+.card .plus{min-width:48px;min-height:48px;border:0;background:transparent;color:var(--ink);font:500 18px/24px var(--sans);letter-spacing:.1em;white-space:nowrap;transition:color .15s}
+.card .plus:hover{color:var(--taupe)}
+.card .bottom{margin-top:auto;padding-top:48px}
+.card .num{display:block;color:var(--muted);font:400 16px/24px var(--sans);margin-bottom:8px}
+.card h3{font:500 28px/36px var(--sans)}
+.card .desc{display:none;margin-top:16px;color:var(--muted);font-size:18px;line-height:28px}
+.card.open .desc{display:block}
+.card:nth-child(5),.card:nth-child(6){grid-column:span 2}
+.card.fund{background:var(--navy);border-color:var(--navy);color:var(--surface);justify-content:flex-end}
+.card.fund:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.card.fund .num,.card.fund .desc{color:rgba(247,244,241,.8)}
+.card.fund .desc{display:block;max-width:520px;margin-bottom:24px}
+.card.fund .btn{background:#80766f;border-color:#80766f;color:#fff}
+.card.fund .bottom{padding-top:0}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.card:nth-child(5),.card:nth-child(6){grid-column:auto}.services .head{flex-direction:column;align-items:flex-start;gap:24px}.services h2{font-size:48px;line-height:56px}}
+@media (max-width:768px){.services{padding:80px 0}.services .head{margin-bottom:40px}.services h2{font-size:40px;line-height:48px}.cards{grid-template-columns:1fr}.card{min-height:320px}}
+
+/* рецензии */
+.reviews{background:var(--navy);color:var(--surface);padding:160px 0}
+.reviews .head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:64px}
+.reviews .tag{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,241,.8);margin-bottom:16px}
+.reviews h2{font:400 56px/64px var(--serif);max-width:800px}
+.reviews .note{color:rgba(247,244,241,.8);font-size:18px;line-height:28px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rc{background:var(--surface);color:var(--ink);border-radius:4px;padding:24px;min-height:300px;display:flex;flex-direction:column;gap:16px}
+.rs{display:flex;gap:4px;color:var(--navy)}
+.rc blockquote{font:400 18px/28px var(--sans)}
+.rc figcaption{margin-top:auto;display:flex;align-items:center;gap:12px}
+.rc .av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--surface);display:flex;align-items:center;justify-content:center;font:500 18px/24px var(--sans);flex:none}
+.rc b{display:block;font:500 18px/24px var(--sans)}
+.rc small{display:block;font:400 16px/24px var(--sans);color:var(--muted)}
+.rp{background:var(--navy-2);border-radius:4px;min-height:300px;color:rgba(247,244,241,.8);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:24px;display:flex;align-items:flex-end}
+.rp.big{grid-column:span 2}
+@media (max-width:900px){.reviews .head{flex-direction:column;align-items:flex-start;gap:24px}.reviews h2{font-size:48px;line-height:56px}.rgrid{grid-template-columns:repeat(2,1fr)}.rp:last-child{grid-column:span 2}}
+@media (max-width:768px){.reviews{padding:80px 0}.reviews .head{margin-bottom:40px}.reviews h2{font-size:40px;line-height:48px}.rgrid{grid-template-columns:1fr}.rp.big,.rp:last-child{grid-column:auto;min-height:240px}.rc{min-height:0}}
+
+/* зошто ние */
+.whys{background:var(--surface);padding:160px 0}
+.whys .head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:64px}
+.whys .tag{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.whys h2{font:400 56px/64px var(--serif);max-width:800px}
+.whys .note{color:var(--muted);max-width:520px;font-size:18px;line-height:28px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ba{position:relative;height:440px;border-radius:4px;overflow:hidden;background:#d8cdc8;--p:50%;user-select:none}
+.ba .l{position:absolute;inset:0;display:flex;align-items:flex-end;padding:24px;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.ba .after{background:#e6dcd7;clip-path:inset(0 0 0 var(--p));justify-content:flex-end}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--navy);transform:translateX(-1px)}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--navy);color:var(--surface);display:flex;align-items:center;justify-content:center;font:500 18px/24px var(--sans);letter-spacing:.1em}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:focus-within{outline:2px solid var(--navy);outline-offset:3px}
+.bc figcaption{padding-top:24px}
+.bc h3{font:500 24px/32px var(--sans)}
+.bc .q{margin-top:8px}
+.bc .by{color:var(--muted);font-size:16px;line-height:24px;margin-top:12px}
+@media (max-width:900px){.whys .head{flex-direction:column;align-items:flex-start;gap:24px}.whys h2{font-size:48px;line-height:56px}.trio{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){.whys{padding:80px 0}.whys .head{margin-bottom:40px}.whys h2{font-size:40px;line-height:48px}.trio{grid-template-columns:1fr}.ba{height:320px}}
+
+/* термин */
+.band{background:var(--surface);padding:160px 0}
+@media (max-width:900px){.band{padding:80px 0}}
+.band .split{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.band .bph{background:#d8cdc8;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:24px;display:flex;align-items:flex-end}
+.band .bnavy{background:var(--navy)}
+.band .bcard{position:absolute;top:50%;left:8%;right:8%;transform:translateY(-50%);background:#020e1a;color:var(--surface);display:grid;grid-template-columns:1fr 1.2fr auto;gap:48px;align-items:center;padding:64px 56px}
+.band .bcard h2{font:400 48px/56px var(--serif);color:#fff}
+.band .bcard p{color:#fff;font-size:18px;line-height:28px}
+.band .btn{background:#80766f;border-color:#80766f;color:#fff;white-space:nowrap}
+.band .btn:hover{background:#97897f;border-color:#97897f}
+.band .ctas{display:flex;flex-wrap:wrap;gap:16px}
+.band .btn.ghost{background:transparent;border-color:rgba(255,255,255,.6)}
+.band .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+@media (max-width:900px){.band .bcard{grid-template-columns:1fr;gap:24px;left:6%;right:6%;padding:48px 40px}.band .bcard h2{font-size:40px;line-height:48px}.band .split{min-height:640px}}
+@media (max-width:768px){.band{padding:0}.band .split{display:block;min-height:0}.band .bph{height:240px}.band .bnavy{display:none}.band .bcard{position:static;transform:none;padding:40px 20px}.band .bcard .btn{width:100%;justify-content:center}}
+
+/* за нас */
+.about{background:var(--tint);padding:160px 0}
+.about .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:stretch}
+.aph{background:#d8cdc8;border-radius:4px;min-height:560px;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:24px;display:flex;align-items:flex-end}
+.about .tag,.contact .tag{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.about h2,.contact h2{font:400 56px/64px var(--serif);max-width:800px}
+.about .txt{display:flex;flex-direction:column;justify-content:center}
+.about .txt p{margin-top:24px;color:var(--muted);max-width:52ch}
+.about .txt p.first{margin-top:32px}
+.about .btn{margin-top:40px;align-self:flex-start}
+.ab-list{margin-top:32px}
+.ab-block{padding:24px 0;border-top:1px solid #cbbfb9}
+.ab-block:last-child{border-bottom:1px solid #cbbfb9}
+.about .ab-block h3{font:400 32px/40px var(--serif)}
+.about .ab-block p{margin-top:8px;color:var(--muted);max-width:52ch}
+.todo{display:inline-block;border:1px dashed #80766f;border-radius:4px;padding:0 8px;font:500 14px/24px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.foot .todo{border-color:rgba(247,244,241,.6);color:var(--surface)}
+
+/* контакт */
+.contact{background:var(--tint);padding:160px 0}
+.contact .head{margin-bottom:64px}
+.contact .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.contact dl{display:grid;gap:24px}
+.contact dt{font:600 16px/24px var(--sans);color:var(--muted)}
+.contact dd{margin-top:4px}
+.contact dd a{text-decoration:underline;text-underline-offset:4px;transition:color .15s}
+.contact dd a:hover{color:var(--taupe)}
+.contact .map{margin-top:48px;min-height:280px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:48px;display:grid;gap:24px}
+.fld label{display:block;font:600 16px/24px var(--sans);margin-bottom:8px}
+.fld input,.fld select,.fld textarea{width:100%;font:400 18px/28px var(--sans);color:var(--ink);background:var(--surface);border:1px solid #80766f;border-radius:4px;padding:12px 16px;min-height:56px}
+.fld textarea{min-height:128px;resize:vertical}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:48px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2303182b' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/16px no-repeat}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.help{margin-top:8px;font-size:16px;line-height:24px;color:var(--muted)}
+.fld.err input,.fld.err select{border-color:#9b2226}
+.fld.err .help,.agree-err{color:#9b2226;font-weight:600}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:24px}
+.agree input{accent-color:var(--navy);width:20px;height:20px;margin-top:2px;flex:none}
+.agree a{text-decoration:underline;text-underline-offset:4px}
+.agree-err{font-size:16px;line-height:24px;margin-top:-16px}
+.form .btn{justify-self:start}
+.status{padding:16px 24px;border:1px solid #80766f;border-radius:4px;background:var(--tint);font-size:16px;line-height:24px}
+.form [hidden],.contact [hidden]{display:none}
+
+/* правно */
+.legal{background:var(--surface);padding:96px 0}
+.legal h2{font:400 32px/40px var(--serif)}
+.legal .draft{margin-top:16px}
+.legal .docs{margin-top:32px;border-top:1px solid var(--line)}
+.legal details{border-bottom:1px solid var(--line)}
+.legal summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:500 20px/28px var(--sans);transition:color .15s}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary:hover{color:var(--taupe)}
+.legal summary svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.legal details[open] summary svg{transform:rotate(45deg)}
+.legal details div{padding-bottom:32px;max-width:65ch;font-size:16px;line-height:24px}
+.legal details div p+p{margin-top:12px}
+
+/* подножје */
+.foot{background:var(--navy);color:var(--surface);padding:64px 0 32px}
+.foot .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:48px}
+.foot .logo small{color:rgba(247,244,241,.8)}
+.foot p{margin-top:16px;font-size:16px;line-height:24px;color:rgba(247,244,241,.86)}
+.foot ul{list-style:none;display:grid;align-content:start;gap:8px;font-size:16px;line-height:24px}
+.foot ul a{transition:color .15s}
+.foot ul a:hover{color:var(--taupe)}
+.foot .lg{margin-top:48px;padding-top:32px;border-top:1px solid rgba(247,244,241,.25);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.foot .lg h3{font:500 20px/28px var(--sans);color:#fff}
+.foot .lg p{margin-top:12px}
+.foot .lg p:first-of-type{margin-top:16px}
+.foot .bot{margin-top:48px;padding-top:24px;border-top:1px solid rgba(247,244,241,.25);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;line-height:20px;color:rgba(247,244,241,.8)}
+
+@media (max-width:900px){
+  .about h2,.contact h2{font-size:48px;line-height:56px}
+  .about .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .contact .grid{grid-template-columns:minmax(0,1fr)}
+  .foot .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .foot .top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:768px){
+  .about,.contact{padding:80px 0}
+  .legal{padding:64px 0}
+  .about h2,.contact h2{font-size:40px;line-height:48px}
+  .about .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .aph{min-height:280px}
+  .contact .head{margin-bottom:40px}
+  .form{padding:24px}
+  .form .btn,.about .btn{justify-self:stretch;align-self:stretch;justify-content:center}
+  .foot .top{grid-template-columns:minmax(0,1fr)}
+  .foot .lg{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+
+/* sjaj megju zabite */
+.glintbox{position:absolute;top:0;right:-150px;bottom:0;left:0;pointer-events:none;overflow:hidden}
+.glint{position:absolute;width:0;height:0;left:calc(min(100% - 1961px,50% - 1166px) + 1261px);top:640px}
+.glint.b{left:calc(min(100% - 1961px,50% - 1166px) + 1312px);top:628px}
+.glint i{position:absolute;left:0;top:0;display:block;opacity:0;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0))}
+.glint .g1{width:360px;margin-left:-180px}
+.glint .g2{width:200px;margin-left:-100px}
+.glint .g3,.glint .g4{width:160px;margin-left:-80px}
+@media (max-width:900px){
+  .glintbox{right:0}
+  .glint{left:calc(70% - 110px);top:439px}
+  .glint.b{left:calc(70% - 78px);top:432px}
+}
+@media (max-width:768px){
+  .glint{left:calc(66% - 47px);top:333px}
+  .glint.b{left:calc(66% - 22px);top:328px}
+}
+
+/* прозорец за правен текст */
+dialog.doc{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:48px;width:min(720px,calc(100% - 40px));max-height:calc(100vh - 80px);overflow:auto;margin:auto}
+dialog.doc::backdrop{background:rgba(3,24,43,.72)}
+dialog.doc h2{font:400 32px/40px var(--serif);padding-right:48px}
+dialog.doc p{margin-top:16px;font-size:16px;line-height:24px;color:var(--muted);max-width:65ch}
+dialog.doc h2+p{margin-top:24px}
+dialog.doc .x{position:absolute;top:16px;right:16px;min-height:48px;padding:0 16px;border:1px solid #80766f;border-radius:4px;background:transparent;color:var(--ink);font:500 16px/24px var(--sans);transition:background-color .15s}
+dialog.doc .x:hover{background:var(--tint)}
+@media (max-width:768px){dialog.doc{padding:24px}dialog.doc .x{top:12px;right:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero dark" id="top">
+  <div class="photo" role="img" aria-label="Насмеана пациентка покажува кон забите"></div>
+  <div class="glintbox" aria-hidden="true"><div class="glint a"><i class="g1" data-r="0"></i><i class="g2" data-r="90"></i><i class="g3" data-r="45"></i><i class="g4" data-r="-45"></i></div><div class="glint b"><i class="g1" data-r="0"></i><i class="g2" data-r="90"></i><i class="g3" data-r="45"></i><i class="g4" data-r="-45"></i></div></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Главна навигација">
+      <a class="logo" href="#top"><img src="img/logo.png" alt="Dentalend Plus, стоматолошка ординација"></a>
+      <div class="links"><a href="#uslugi" data-i18n="n2">Услуги</a><a href="#zosto" data-i18n="n_why">Зошто ние</a><a href="#recenzii" data-i18n="n_rev">Рецензии</a><a href="#zanas" data-i18n="n1">За нас</a></div>
+      <div class="right"><div class="lang" role="group" aria-label="Јазик"><button data-set="mk">MK</button><button data-set="en">EN</button><button data-set="sq">SQ</button></div><a class="btn sm" href="#kontakt" data-i18n="cta_nav">Закажи термин</a></div>
+    </nav>
+  </div>
+  <div class="wrap" style="flex:1;display:flex">
+    <div class="body">
+      <p class="eyebrow" data-i18n="eb">Кај Пазарчето во Ѓорче Петров</p>
+      <h1 id="h1" data-i18n="h1_3">Од преглед до <em>насмевка што ја сакате.</em></h1>
+      <p class="lead" id="sub" data-i18n="s_1">Дигитална панорама, протетика, орална хирургија и детска стоматологија. Работиме со фондот.</p>
+      <div class="cta-row"><a class="btn" href="#kontakt" data-i18n="cta">Закажете онлајн</a><a class="btn ghost" href="tel:+38977993380">077 993 380</a></div>
+      <div class="rating" aria-label="Оценка 4,9 од 5 на Гугл"><span class="stars" aria-hidden="true"></span><span><b>4,9</b> <span data-i18n="f2s">на Гугл, 27 рецензии</span></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="services" id="uslugi"><div class="wrap">
+<div class="head"><div><p class="tag" data-i18n="sv_tag">Услуги</p><h2 data-i18n="sv_h">Услуги за возрасни и деца</h2></div></div>
+<div class="cards">
+<article class="card"><div class="top"><div class="ph" data-i18n="s1_ph"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(01)</span><h3 data-i18n="s1_t"></h3><p class="desc" data-i18n="s1_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph" data-i18n="s2_ph"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(02)</span><h3 data-i18n="s2_t"></h3><p class="desc" data-i18n="s2_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph" data-i18n="s3_ph"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(03)</span><h3 data-i18n="s3_t"></h3><p class="desc" data-i18n="s3_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph" data-i18n="s4_ph"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(04)</span><h3 data-i18n="s4_t"></h3><p class="desc" data-i18n="s4_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph" data-i18n="s5_ph"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(05)</span><h3 data-i18n="s5_t"></h3><p class="desc" data-i18n="s5_d"></p></div></article>
+<article class="card fund"><div class="bottom"><span class="num">(06)</span><h3 data-i18n="s6_t"></h3><p class="desc" data-i18n="s6_d"></p><a class="btn" href="tel:+38977993380">077 993 380</a></div></article>
+</div>
+</div></section>
+<section class="whys" id="zosto"><div class="wrap">
+<div class="head"><div><p class="tag" data-i18n="w_tag">Зошто Dentalend Plus</p><h2 data-i18n="w_h">Резултатот се гледа</h2></div><p class="note" data-i18n="w_note"></p></div>
+<div class="trio"><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b1">Слика: пред 1</div><div class="l after" data-i18n="w_a1">Слика: потоа 1</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 1"></div><figcaption><h3 data-i18n="w_t1"></h3><p class="q" data-i18n="w_q1"></p><p class="by" data-i18n="w_n1"></p></figcaption></figure><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b2">Слика: пред 2</div><div class="l after" data-i18n="w_a2">Слика: потоа 2</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 2"></div><figcaption><h3 data-i18n="w_t2"></h3><p class="q" data-i18n="w_q2"></p><p class="by" data-i18n="w_n2"></p></figcaption></figure><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b3">Слика: пред 3</div><div class="l after" data-i18n="w_a3">Слика: потоа 3</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 3"></div><figcaption><h3 data-i18n="w_t3"></h3><p class="q" data-i18n="w_q3"></p><p class="by" data-i18n="w_n3"></p></figcaption></figure></div>
+</div></section>
+<section class="reviews" id="recenzii"><div class="wrap">
+<div class="head"><div><p class="tag" data-i18n="r_tag">Рецензии</p><h2 data-i18n="r_h">Што велат пациентите</h2></div><p class="note" data-i18n="r_note">4,9 на Гугл, 27 рецензии</p></div>
+<div class="rgrid">
+<div class="rp big" role="img" aria-label=""><span data-i18n="rp1"></span></div>
+<figure class="rc"><div class="rs" role="img" aria-label="5 од 5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote data-i18n="r1"></blockquote><figcaption><span class="av" aria-hidden="true">A</span><span><b>Ангела С.</b><small data-i18n="r_src"></small></span></figcaption></figure>
+<figure class="rc"><div class="rs" role="img" aria-label="5 од 5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote data-i18n="r2"></blockquote><figcaption><span class="av" aria-hidden="true">В</span><span><b>Васил Р.</b><small data-i18n="r_src"></small></span></figcaption></figure>
+<figure class="rc"><div class="rs" role="img" aria-label="5 од 5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote data-i18n="r3"></blockquote><figcaption><span class="av" aria-hidden="true">Е</span><span><b>Елина П.</b><small data-i18n="r_src"></small></span></figcaption></figure>
+<figure class="rc"><div class="rs" role="img" aria-label="5 од 5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote data-i18n="r4"></blockquote><figcaption><span class="av" aria-hidden="true">М</span><span><b>Михајло Н.</b><small data-i18n="r_src"></small></span></figcaption></figure>
+<figure class="rc"><div class="rs" role="img" aria-label="5 од 5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote data-i18n="r5"></blockquote><figcaption><span class="av" aria-hidden="true">М</span><span><b>Марина</b><small data-i18n="r_src"></small></span></figcaption></figure>
+<div class="rp " role="img" aria-label=""><span data-i18n="rp2"></span></div>
+</div>
+</div></section>
+<section class="about" id="zanas"><div class="wrap grid">
+<div class="aph" role="img" aria-label="Слика од д-р Михајло во ординацијата" data-i18n="ab_ph">Слика: д-р Михајло во ординацијата</div>
+<div class="txt">
+<p class="tag" data-i18n="ab_tag">За нас</p>
+<div class="ab-list"><div class="ab-block"><h3 data-i18n="ab_h1">15 години искуство</h3><p data-i18n="ab_t1">д-р Михајло Јовановски работи во Ѓорче Петров од декември 2011.</p></div><div class="ab-block"><h3 data-i18n="ab_h2">Зад секоја насмевка има разговор</h3><p data-i18n="ab_t2">Пред секој зафат ви објаснуваме што гледаме и што предлагаме.</p></div><div class="ab-block"><h3 data-i18n="ab_h3">Прво слушаме</h3><p data-i18n="ab_t3">Деца и возрасни.</p></div></div>
+<p><span class="todo" data-i18n="ab_todo">Специјализација и образование на д-р Михајло</span></p>
+<a class="btn" href="#kontakt" data-i18n="cta_nav">Закажи термин</a>
+</div>
+</div></section>
+<section class="band" id="termin"><div class="split"><div class="bph" role="img" aria-label="Слика од ординацијата"></div><div class="bnavy"></div>
+<div class="bcard"><h2 data-i18n="b_h">Закажете термин</h2><p data-i18n="b_t"></p><div class="ctas"><a class="btn" href="#kontakt" data-i18n="cta_nav">Закажете онлајн</a><a class="btn ghost" href="tel:+38977993380">077 993 380</a></div></div></div></section>
+<section class="contact" id="kontakt"><div class="wrap">
+<div class="head"><p class="tag" data-i18n="ct_tag">Контакт</p><h2 data-i18n="ct_h">Оставете број, ние ве повикуваме</h2></div>
+<div class="grid">
+<div>
+<dl>
+<div><dt data-i18n="ct_addr">Адреса</dt><dd><span data-i18n="ct_addr_v">Кај Пазарчето, Ѓорче Петров, Скопје</span><br><span data-i18n="ct_addr_todo">Бул. Партизански Одреди бр. 173, локал 752</span></dd></div>
+<div><dt data-i18n="f_phone">Телефон</dt><dd><a href="tel:+38977993380">077 993 380</a></dd></div>
+<div><dt data-i18n="ct_hours">Работно време</dt><dd data-i18n="ct_hours_v">Понеделник-петок, 10:00-18:00</dd></div>
+<div><dt data-i18n="ct_mail">Е-пошта</dt><dd><a href="mailto:dentalendplus@hotmail.com">dentalendplus@hotmail.com</a></dd></div>
+</dl>
+<div class="aph map" role="img" aria-label="Мапа на локацијата" data-i18n="ct_map">Слика: мапа на локацијата</div>
+</div>
+<form class="form" id="form" novalidate>
+<p class="help" data-i18n="f_req">* Задолжително поле</p>
+<div class="fld" id="fl-name"><label for="f-name"><span data-i18n="f_name">Име и презиме</span> <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" autocomplete="name" aria-required="true" aria-describedby="h-name"><p class="help" id="h-name" hidden></p></div>
+<div class="fld" id="fl-phone"><label for="f-phone"><span data-i18n="f_phone">Телефон</span> <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" aria-required="true" aria-describedby="h-phone"><p class="help" id="h-phone" data-i18n="f_phone_h">На пример 070 123 456.</p></div>
+<div class="fld" id="fl-svc"><label for="f-svc"><span data-i18n="f_svc">Услуга</span> <span class="req" aria-hidden="true">*</span></label><select id="f-svc" aria-required="true" aria-describedby="h-svc"><option value="" data-i18n="f_o0">Изберете услуга</option><option data-i18n="s1_t">Дигитална панорама</option><option data-i18n="s2_t">Протетика</option><option data-i18n="s3_t">Орална хирургија</option><option data-i18n="s4_t">Детска стоматологија</option><option data-i18n="s5_t">Чистење и полирање</option><option data-i18n="f_o9">Сè уште не знам</option></select><p class="help" id="h-svc" hidden></p></div>
+<div class="fld"><label for="f-msg" data-i18n="f_msg">Порака (не е задолжително)</label><textarea id="f-msg"></textarea></div>
+<label class="agree"><input type="checkbox" id="f-ok" aria-describedby="h-ok"><span><span data-i18n="f_ok">Се согласувам ординацијата да ги користи овие податоци за да ме контактира за термин.</span> <a href="#privacy" data-open="privacy" data-i18n="ft_priv">Политика за приватност</a></span></label>
+<p class="agree-err" id="h-ok" hidden></p>
+<button class="btn" type="submit" data-i18n="f_send">Испратете барање</button>
+<p class="status" id="status" role="status" hidden></p>
+</form>
+</div>
+</div></section>
+<footer class="foot"><div class="wrap">
+<div class="top">
+<div><a class="logo" href="#top"><img src="img/logo.png" alt="Dentalend Plus, стоматолошка ординација"></a><p><span data-i18n="ct_addr_v">Кај Пазарчето, Ѓорче Петров, Скопје</span><br><a href="tel:+38977993380">077 993 380</a><br><span data-i18n="ct_hours_v">Понеделник-петок, 10:00-18:00</span></p></div>
+<ul><li><a href="#uslugi" data-i18n="n2">Услуги</a></li><li><a href="#zosto" data-i18n="n_why">Зошто ние</a></li><li><a href="#recenzii" data-i18n="n_rev">Рецензии</a></li><li><a href="#zanas" data-i18n="n1">За нас</a></li><li><a href="#kontakt" data-i18n="ct_tag">Контакт</a></li></ul>
+<ul><li><a href="#kontakt" data-i18n="cta_nav">Закажи термин</a></li><li><a href="#privacy" data-open="privacy" data-i18n="ft_priv">Политика за приватност</a></li><li><a href="#terms" data-open="terms" data-i18n="ft_terms">Услови за користење</a></li></ul>
+</div>
+<div class="bot"><span>© 2026 Dentalend Plus</span><span data-i18n="ft_rights">Сите права задржани.</span></div>
+</div></footer>
+<dialog class="doc" id="dlg-privacy" aria-labelledby="t-privacy"><button class="x" type="button" data-close data-i18n="cl">Затвори</button><h2 id="t-privacy" data-i18n="ft_priv">Политика за приватност</h2><p data-i18n="pp1"></p><p data-i18n="pp2"></p><p data-i18n="pp4"></p></dialog>
+<dialog class="doc" id="dlg-terms" aria-labelledby="t-terms"><button class="x" type="button" data-close data-i18n="cl">Затвори</button><h2 id="t-terms" data-i18n="ft_terms">Услови за користење</h2><p data-i18n="tu1"></p><p data-i18n="tu2"></p><p data-i18n="tu3"></p></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+var T={"mk": {"pk1": "Наслов", "pk2": "Подтекст", "h1_1": "Вашата насмевка, <em>во сигурни раце.</em>", "s_1": "Дигитална панорама, протетика, орална хирургија\nи детска стоматологија. Работиме со фондот.", "h1_2": "Насмевка од која <em>нема да се срамите.</em>", "s_2": "Пациентите ни пишуваат дека докторот е внимателен и сè им објаснува. Дојдете и на редовен преглед, не само кога боли.", "h1_3": "Од преглед до <em>насмевка што ја сакате.</em>", "s_3": "Закажете преглед пред да заболи. Д-р Михајло ќе ви каже во каква состојба се забите и што вреди да се направи.", "logo_sub": "Стоматолошка ординација", "n1": "За нас", "n2": "Услуги", "n3": "Лекар", "n4": "Прашања", "n5": "Контакт", "cta": "Закажете онлајн", "f2s": "на Гугл, 27 рецензии", "eb": "Кај Пазарчето во Ѓорче Петров", "n_why": "Зошто ние", "n_rev": "Рецензии", "cta_nav": "Закажете онлајн", "sv_tag": "Услуги", "sv_h": "Услуги за возрасни и деца", "sv_note": "Работиме со фондот. Јавете се и ќе ви кажеме што покрива.", "s1_ph": "Слика: панорама", "s1_t": "Дигитална панорама", "s1_d": "Дигитален рентген на сите заби и вилици во една снимка.", "s2_ph": "Слика: протетика", "s2_t": "Протетика", "s2_d": "Протези и крунички, меѓу кои безметални циркониски и порцелански.", "s3_ph": "Слика: хирургија", "s3_t": "Орална хирургија", "s3_d": "Вадење умници и ставање импланти.", "s4_ph": "Слика: деца", "s4_t": "Детска стоматологија", "s4_d": "Прегледи и лекување на деца, со трпение и без брзање.", "s5_ph": "Слика: чистење", "s5_t": "Чистење и полирање", "s5_d": "Отстранување на каменец и полирање на забите.", "s6_t": "Работиме со фондот", "s6_d": "Ординацијата работи со здравствениот фонд.\nЈавете се и ќе ви кажеме што покрива.", "r_tag": "Рецензии", "r_h": "Што велат пациентите", "r_note": "4,9 на Гугл, 27 рецензии", "r_src": "Рецензија на Гугл", "rp1": "Слика: пациент во ординацијата", "rp2": "Слика: насмеано дете", "r1": "Најдобра стоматолошка услуга и најубав персонал. Д-р Михајло секогаш е во тек со најновото во струката и ја има најдобрата опрема.", "r2": "Одлично искуство. Докторот е многу професионален и внимателен, а целиот тим е љубезен. Секој зафат ми беше објаснет детално и без брзање.", "r3": "Одлична услуга. Грижата за децата е многу внимателна, со многу трпение и професионалност.", "r4": "Одличен пристап, внимателен кон пациентите и врвен професионалец. Докторот Михајло ми реши стоматолошки проблем што малкумина би знаеле да го решат.", "r5": "Докторот Јовановски е еден од најдобрите доктори во Скопје и пошироко.", "r6": "Одлична услуга и врвен професионализам.", "w_tag": "Зошто Dentalend Plus", "w_h": "Резултатот се гледа", "w_note": "Отворени сме од декември 2011. Годинава славиме 15 години. Влечете за да ја видите разликата.", "w_b1": "Слика: пред 1", "w_a1": "Слика: потоа 1", "w_t1": "Докторот ви објаснува сè", "w_q1": "„Секој зафат ми беше објаснет детално и без брзање.“", "w_n1": "Васил Р.", "w_b2": "Слика: пред 2", "w_a2": "Слика: потоа 2", "w_t2": "Решаваме и тешки случаи", "w_q2": "„Докторот Михајло ми реши стоматолошки проблем што малкумина би знаеле да го решат.“", "w_n2": "Михајло Н.", "w_b3": "Слика: пред 3", "w_a3": "Слика: потоа 3", "w_t3": "Чисто, модерно и сигурно", "w_q3": "„Ординацијата е чиста и модерна, а Д-р Михајло е во тек со најновото во струката.“", "w_n3": "Ангела С. и Васил Р.", "b_ph": "Слика: ординација", "b_h": "Закажете термин", "b_t": "Јавете се или пратете порака и ќе ви најдеме термин. Работиме од понеделник до петок, 10:00-18:00.", "b_cta": "Повикајте"}, "en": {"pk1": "Headline", "pk2": "Subtext", "h1_1": "Your smile, <em>in safe hands.</em>", "s_1": "Digital panoramic x-ray, prosthetics, oral surgery\nand children's dentistry. We work with the health fund.", "h1_2": "A smile you <em>won't hide.</em>", "s_2": "Patients write that the doctor is attentive and explains everything. Come for a regular check-up too, not only when it hurts.", "h1_3": "From check-up to <em>a smile you love.</em>", "s_3": "Book a check-up before it hurts. Dr. Mihajlo will tell you the state of your teeth and what is worth doing.", "logo_sub": "Dental clinic", "n1": "About", "n2": "Services", "n3": "Doctor", "n4": "Questions", "n5": "Contact", "cta": "Book online", "f2s": "on Google, 27 reviews", "eb": "At the Pazarche market in Gjorce Petrov", "n_why": "Why us", "n_rev": "Reviews", "cta_nav": "Book online", "sv_tag": "Services", "sv_h": "Services for adults and children", "sv_note": "We work with the health fund. Call us and we will tell you what it covers.", "s1_ph": "Photo: panoramic", "s1_t": "Digital panoramic x-ray", "s1_d": "Digital x-ray of all teeth and jaws in one image.", "s2_ph": "Photo: prosthetics", "s2_t": "Prosthetics", "s2_d": "Dentures and crowns, including metal-free zirconia and porcelain crowns.", "s3_ph": "Photo: surgery", "s3_t": "Oral surgery", "s3_d": "Wisdom tooth extractions and implants.", "s4_ph": "Photo: children", "s4_t": "Children's dentistry", "s4_d": "Check-ups and treatment for children, with patience and no rushing.", "s5_ph": "Photo: cleaning", "s5_t": "Cleaning and polishing", "s5_d": "Tartar removal and tooth polishing.", "s6_t": "We work with the health fund", "s6_d": "The clinic works with the health insurance fund.\nCall us and we will tell you what it covers.", "r_tag": "Reviews", "r_h": "What patients say", "r_note": "4.9 on Google, 27 reviews", "r_src": "Google review", "rp1": "Photo: patient at the clinic", "rp2": "Photo: smiling child", "r1": "The best dental service and the nicest staff. Dr. Mihajlo always keeps up with the latest in the field and has the best equipment.", "r2": "Excellent experience. The doctor is very professional and attentive, and the whole team is kind. Every procedure was explained to me in detail and without rushing.", "r3": "Excellent service. The care for children is very attentive, with great patience and professionalism.", "r4": "Excellent approach, attentive to patients and a top professional. Dr. Mihajlo solved a dental problem for me that few would know how to solve.", "r5": "Dr. Jovanovski is one of the best doctors in Skopje and beyond.", "r6": "Excellent service and professionalism at the highest level.", "w_tag": "Why Dentalend Plus", "w_h": "The result speaks", "w_note": "Open since December 2011. This year we celebrate 15 years. Drag to see the difference.", "w_b1": "Photo: before 1", "w_a1": "Photo: after 1", "w_t1": "The doctor explains everything", "w_q1": "„Every procedure was explained to me in detail and without rushing.“", "w_n1": "Vasil R.", "w_b2": "Photo: before 2", "w_a2": "Photo: after 2", "w_t2": "We solve difficult cases", "w_q2": "„Dr. Mihajlo solved a dental problem for me that few would know how to solve.“", "w_n2": "Mihajlo N.", "w_b3": "Photo: before 3", "w_a3": "Photo: after 3", "w_t3": "Clean, modern and safe", "w_q3": "„The clinic is clean and modern, and Dr. Mihajlo keeps up with the latest in the field.“", "w_n3": "Angela S. and Vasil R.", "b_ph": "Photo: clinic", "b_h": "Book an appointment", "b_t": "Call or message us and we will find you a slot. We are open Monday to Friday, 10:00-18:00.", "b_cta": "Call us"}, "sq": {"pk1": "Titulli", "pk2": "Nëntekst", "h1_1": "Buzëqeshja juaj, <em>në duar të sigurta.</em>", "s_1": "Panoramë dixhitale, protezë, kirurgji orale\ndhe stomatologji për fëmijë. Punojmë me Fondin.", "h1_2": "Një buzëqeshje për të cilën <em>nuk do të turpëroheni.</em>", "s_2": "Pacientët na shkruajnë se mjeku është i kujdesshëm dhe i shpjegon gjithçka. Ejani edhe për kontroll të rregullt, jo vetëm kur dhemb.", "h1_3": "Nga kontrolli te <em>buzëqeshja që e doni.</em>", "s_3": "Rezervoni një kontroll para se të dhembë. Dr. Mihajlo do t'ju tregojë gjendjen e dhëmbëve dhe çfarë ia vlen të bëhet.", "logo_sub": "Ordinancë stomatologjike", "n1": "Rreth nesh", "n2": "Shërbimet", "n3": "Mjeku", "n4": "Pyetje", "n5": "Kontakt", "cta": "Rezervoni online", "f2s": "në Google, 27 vlerësime", "eb": "Te Pazarçja në Gjorçe Petrov", "n_why": "Pse ne", "n_rev": "Vlerësime", "cta_nav": "Rezervoni online", "sv_tag": "Shërbimet", "sv_h": "Shërbime për të rritur dhe fëmijë", "sv_note": "Punojmë me Fondin. Na telefononi dhe do t'ju themi çfarë mbulon.", "s1_ph": "Foto: panoramë", "s1_t": "Panoramë dixhitale", "s1_d": "Rentgen dixhital i të gjithë dhëmbëve dhe nofullave në një pamje.", "s2_ph": "Foto: protezë", "s2_t": "Protezë", "s2_d": "Protezë dhe kurora, përfshirë kurora zirkoni pa metal dhe porcelani.", "s3_ph": "Foto: kirurgji", "s3_t": "Kirurgji orale", "s3_d": "Heqje e dhëmbëve të mençurisë dhe implante.", "s4_ph": "Foto: fëmijë", "s4_t": "Stomatologji për fëmijë", "s4_d": "Kontrolle dhe trajtim për fëmijë, me durim dhe pa nxitim.", "s5_ph": "Foto: pastrim", "s5_t": "Pastrim dhe lustrim", "s5_d": "Heqje e gurëve dhe lustrim i dhëmbëve.", "s6_t": "Punojmë me Fondin", "s6_d": "Ordinanca punon me Fondin e sigurimit shëndetësor.\nNa telefononi dhe do t'ju themi çfarë mbulon.", "r_tag": "Vlerësime", "r_h": "Çfarë thonë pacientët", "r_note": "4,9 në Google, 27 vlerësime", "r_src": "Vlerësim në Google", "rp1": "Foto: pacient në ordinancë", "rp2": "Foto: fëmijë që buzëqesh", "r1": "Shërbimi më i mirë stomatologjik dhe stafi më i këndshëm. Dr. Mihajlo është gjithmonë në hap me të rejat në profesion dhe ka pajisjet më të mira.", "r2": "Përvojë e shkëlqyer. Mjeku është shumë profesional dhe i kujdesshëm, dhe e gjithë ekipi është i sjellshëm. Çdo ndërhyrje m'u shpjegua në detaje dhe pa nxitim.", "r3": "Shërbim i shkëlqyer. Kujdesi për fëmijët është shumë i vëmendshëm, me shumë durim dhe profesionalizëm.", "r4": "Qasje e shkëlqyer, i vëmendshëm ndaj pacientëve dhe profesionist i nivelit të lartë. Dr. Mihajlo më zgjidhi një problem dentar që pak vetë do ta dinin ta zgjidhnin.", "r5": "Dr. Jovanovski është një nga mjekët më të mirë në Shkup dhe më gjerë.", "r6": "Shërbim i shkëlqyer dhe profesionalizëm në nivelin më të lartë.", "w_tag": "Pse Dentalend Plus", "w_h": "Rezultati shihet", "w_note": "Hapur që nga dhjetori 2011. Këtë vit festojmë 15 vjet. Tërhiqni për të parë ndryshimin.", "w_b1": "Foto: para 1", "w_a1": "Foto: pas 1", "w_t1": "Mjeku shpjegon gjithçka", "w_q1": "„Çdo ndërhyrje m'u shpjegua në detaje dhe pa nxitim.“", "w_n1": "Vasil R.", "w_b2": "Foto: para 2", "w_a2": "Foto: pas 2", "w_t2": "Zgjidhim edhe raste të vështira", "w_q2": "„Dr. Mihajlo më zgjidhi një problem dentar që pak vetë do ta dinin ta zgjidhnin.“", "w_n2": "Mihajlo N.", "w_b3": "Foto: para 3", "w_a3": "Foto: pas 3", "w_t3": "E pastër, moderne dhe e sigurt", "w_q3": "„Ordinanca është e pastër dhe moderne, dhe Dr. Mihajlo është në hap me të rejat në profesion.“", "w_n3": "Angela S. dhe Vasil R.", "b_ph": "Foto: ordinanca", "b_h": "Rezervoni termin", "b_t": "Na telefononi ose na shkruani dhe do t'ju gjejmë një termin. Punojmë nga e hëna në të premten, 10:00-18:00.", "b_cta": "Telefononi"}};
+var X={
+mk:{ab_ph:"Слика: д-р Михајло во ординацијата",ab_tag:"За нас",ab_h:"Веќе 15 години со вас",ab_h1:"15 години искуство",ab_t1:"Д-р Михајло Јовановски работи во Ѓорче Петров од декември 2011. Тој е единствениот доктор во ординацијата, па секогаш го гледате истиот човек.",ab_h2:"Зад секоја насмевка има разговор",ab_t2:"Пред секој зафат ви објаснуваме што гледаме и што предлагаме. Вие одлучувате, без брзање.",ab_h3:"Прво слушаме",ab_t3:"Деца и возрасни, редовен преглед или сложен зафат: ви го одвојуваме времето што ви треба.",ab_p1:"Dentalend Plus работи во Ѓорче Петров од декември 2011. Ве прима д-р Михајло со својот тим.",ab_p2:"Пред секој зафат ви објаснуваме што ќе правиме и зошто. Пациентите тоа најчесто го спомнуваат во рецензиите.",ab_p3:"Работиме со фондот. Дигиталната панорама ја правиме во ординацијата, па за снимка не одите на друго место.",ab_todo:"Специјализација и образование на д-р Михајло",
+ct_tag:"Контакт",ct_h:"Оставете број,\nние ве повикуваме",ct_addr:"Адреса",ct_addr_v:"Кај Пазарчето, Ѓорче Петров, Скопје",ct_addr_todo:"Бул. Партизански Одреди бр. 173, локал 752",ct_hours:"Работно време",ct_hours_v:"Понеделник-петок, 10:00-18:00",ct_mail:"Е-пошта",ct_mail_todo:"Е-пошта на ординацијата",ct_map:"Слика: мапа на локацијата",
+f_name:"Име и презиме",f_phone:"Телефон",f_phone_h:"На пример 070 123 456.",f_svc:"Услуга",f_o0:"Изберете услуга",f_o9:"Сè уште не знам",e_svc:"Изберете услуга.",f_req:"* Задолжително поле",f_msg:"Порака (не е задолжително)",f_ok:"Се согласувам ординацијата да ги користи овие податоци за да ме контактира за термин.",f_send:"Испратете барање",e_name:"Внесете име и презиме.",e_phone:"Внесете телефонски број, на пример 070 123 456.",e_ok:"Штиклирајте ја согласноста за да можеме да ве повикаме.",f_demo:"Формуларот уште не е поврзан со ординацијата и барањето не е испратено. Јавете се на 077 993 380.",
+lg_h:"Правни информации",lg_draft:"Нацрт: да се провери со правник",ft_priv:"Политика за приватност",ft_terms:"Услови за користење",ft_rights:"Сите права задржани.",
+pp1:"Кога го пополнувате формуларот, ги собираме вашето име, телефон, избраната услуга и пораката. Ги користиме само за да ве контактираме за термин.",pp2:"Податоците не ги продаваме и не ги даваме на трети лица. Ги чуваме додека е потребно за терминот, а потоа ги бришеме.",pp3:"Според Законот за заштита на личните податоци имате право на увид, исправка и бришење на вашите податоци. Барањето испратете го на е-поштата на ординацијата.",pp4:"Страницата не користи колачиња за следење. Во прелистувачот го памтиме само избраниот јазик. Фонтовите се вчитуваат од серверите на Google, а анимациите од Cloudflare.",
+tu1:"Содржината на страницата е информативна. Не заменува преглед кај стоматолог.",tu2:"Барањето преку формуларот не е потврден термин. Терминот важи кога ќе го договориме по телефон.",tu3:"Текстовите и фотографиите на страницата се сопственост на Dentalend Plus. Не ги користете без дозвола."},
+en:{ab_ph:"Photo: Dr. Mihajlo at the clinic",ab_tag:"About",ab_h:"15 years with you already",ab_h1:"15 years of experience",ab_t1:"Dr. Mihajlo Jovanovski has worked in Gjorce Petrov since December 2011. He is the only doctor at the clinic, so you always see the same person.",ab_h2:"Behind every smile there is a conversation",ab_t2:"Before every procedure we explain what we see and what we suggest. You decide, without rushing.",ab_h3:"We listen first",ab_t3:"Children and adults, a regular check-up or a complex procedure: we give you the time you need.",ab_p1:"Dentalend Plus has worked in Gjorce Petrov since December 2011. Dr. Mihajlo and the team will see you.",ab_p2:"Before every procedure we explain what we will do and why. Patients mention this most often in their reviews.",ab_p3:"We work with the health fund. We take the digital panoramic x-ray here, so you don't go anywhere else for it.",ab_todo:"Dr. Mihajlo's specialisation and education",
+ct_tag:"Contact",ct_h:"Leave your number,\nwe call you back",ct_addr:"Address",ct_addr_v:"At the Pazarche market, Gjorce Petrov, Skopje",ct_addr_todo:"Partizanski Odredi Blvd. 173, shop 752",ct_hours:"Working hours",ct_hours_v:"Monday-Friday, 10:00-18:00",ct_mail:"Email",ct_mail_todo:"Clinic email",ct_map:"Photo: location map",
+f_name:"Full name",f_phone:"Phone",f_phone_h:"For example 070 123 456.",f_svc:"Service",f_o0:"Choose a service",f_o9:"I don't know yet",e_svc:"Choose a service.",f_req:"* Required field",f_msg:"Message (optional)",f_ok:"I agree that the clinic may use this data to contact me about an appointment.",f_send:"Send request",e_name:"Enter your full name.",e_phone:"Enter a phone number, for example 070 123 456.",e_ok:"Tick the consent box so we can call you.",f_demo:"The form is not connected to the clinic yet and the request was not sent. Please call 077 993 380.",
+lg_h:"Legal information",lg_draft:"Draft: to be checked by a lawyer",ft_priv:"Privacy policy",ft_terms:"Terms of use",ft_rights:"All rights reserved.",
+pp1:"When you fill in the form, we collect your name, phone number, chosen service and message. We use them only to contact you about an appointment.",pp2:"We do not sell your data or give it to third parties. We keep it as long as the appointment needs it, then we delete it.",pp3:"Under the Law on Personal Data Protection you have the right to access, correct and delete your data. Send your request to the clinic's email.",pp4:"This site uses no tracking cookies. Your browser only remembers the language you chose. Fonts load from Google's servers and animations from Cloudflare.",
+tu1:"The content of this site is for information. It does not replace a check-up with a dentist.",tu2:"A request through the form is not a confirmed appointment. The appointment stands once we agree on it by phone.",tu3:"The texts and photos on this site belong to Dentalend Plus. Do not use them without permission."},
+sq:{ab_ph:"Foto: Dr. Mihajlo në ordinancë",ab_tag:"Rreth nesh",ab_h:"Tashmë 15 vjet me ju",ab_h1:"15 vjet përvojë",ab_t1:"Dr. Mihajlo Jovanovski punon në Gjorçe Petrov që nga dhjetori 2011. Ai është mjeku i vetëm në ordinancë, kështu që gjithmonë e shihni të njëjtin person.",ab_h2:"Pas çdo buzëqeshjeje ka një bisedë",ab_t2:"Para çdo ndërhyrjeje ju shpjegojmë çfarë shohim dhe çfarë propozojmë. Vendosni ju, pa nxitim.",ab_h3:"Fillimisht dëgjojmë",ab_t3:"Fëmijë dhe të rritur, kontroll i rregullt ose ndërhyrje e ndërlikuar: ju ndajmë kohën që ju duhet.",ab_p1:"Dentalend Plus punon në Gjorçe Petrov që nga dhjetori 2011. Ju pret Dr. Mihajlo me ekipin e tij.",ab_p2:"Para çdo ndërhyrjeje ju shpjegojmë çfarë do të bëjmë dhe pse. Pacientët këtë e përmendin më shpesh në vlerësime.",ab_p3:"Punojmë me Fondin. Panoramën dixhitale e bëjmë në ordinancë, kështu që nuk shkoni diku tjetër për grafi.",ab_todo:"Specializimi dhe arsimi i Dr. Mihajlos",
+ct_tag:"Kontakt",ct_h:"Lini numrin,\nne ju telefonojmë",ct_addr:"Adresa",ct_addr_v:"Te Pazarçja, Gjorçe Petrov, Shkup",ct_addr_todo:"Bul. Partizanski Odredi nr. 173, lokali 752",ct_hours:"Orari i punës",ct_hours_v:"E hënë-e premte, 10:00-18:00",ct_mail:"Email",ct_mail_todo:"Email-i i ordinancës",ct_map:"Foto: harta e vendndodhjes",
+f_name:"Emri dhe mbiemri",f_phone:"Telefoni",f_phone_h:"Për shembull 070 123 456.",f_svc:"Shërbimi",f_o0:"Zgjidhni shërbimin",f_o9:"Ende nuk e di",e_svc:"Zgjidhni një shërbim.",f_req:"* Fushë e detyrueshme",f_msg:"Mesazh (jo i detyrueshëm)",f_ok:"Pajtohem që ordinanca t'i përdorë këto të dhëna për të më kontaktuar për termin.",f_send:"Dërgoni kërkesën",e_name:"Shkruani emrin dhe mbiemrin.",e_phone:"Shkruani numrin e telefonit, për shembull 070 123 456.",e_ok:"Shënoni pëlqimin që të mund t'ju telefonojmë.",f_demo:"Formulari ende nuk është lidhur me ordinancën dhe kërkesa nuk u dërgua. Telefononi në 077 993 380.",
+lg_h:"Informacione ligjore",lg_draft:"Draft: të kontrollohet nga jurist",ft_priv:"Politika e privatësisë",ft_terms:"Kushtet e përdorimit",ft_rights:"Të gjitha të drejtat e rezervuara.",
+pp1:"Kur plotësoni formularin, mbledhim emrin, telefonin, shërbimin e zgjedhur dhe mesazhin tuaj. I përdorim vetëm për t'ju kontaktuar për termin.",pp2:"Të dhënat nuk i shesim dhe nuk ua japim palëve të treta. I ruajmë sa kohë i duhen terminit, pastaj i fshijmë.",pp3:"Sipas Ligjit për mbrojtjen e të dhënave personale keni të drejtë të shihni, të korrigjoni dhe të fshini të dhënat tuaja. Kërkesën dërgojeni në email-in e ordinancës.",pp4:"Faqja nuk përdor cookies për gjurmim. Shfletuesi mban mend vetëm gjuhën që keni zgjedhur. Shkronjat ngarkohen nga serverët e Google, ndërsa animacionet nga Cloudflare.",
+tu1:"Përmbajtja e faqes është informative. Nuk e zëvendëson kontrollin te stomatologu.",tu2:"Kërkesa përmes formularit nuk është termin i konfirmuar. Termini vlen kur e caktojmë me telefon.",tu3:"Tekstet dhe fotot në faqe janë pronë e Dentalend Plus. Mos i përdorni pa leje."}};
+for(var xl in X){for(var xk in X[xl])T[xl][xk]=X[xl][xk];}
+T.mk.cl='Затвори';T.en.cl='Close';T.sq.cl='Mbyll';
+var hi=3,si=1;
+var lang='mk';try{lang=localStorage.getItem('lang')||'mk';}catch(e){} if(!T[lang])lang='mk';
+function render(){var t=T[lang];document.documentElement.lang=lang;
+ document.getElementById('h1').setAttribute('data-i18n','h1_'+hi);document.getElementById('sub').setAttribute('data-i18n','s_'+si);
+ document.querySelectorAll('[data-h]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.h===hi));});
+ document.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===si));});
+ document.querySelectorAll('[data-i18n]').forEach(function(e){var v=t[e.getAttribute('data-i18n')];if(typeof v==='string'){if(e.id==='h1')e.innerHTML=v;else e.textContent=v;}});
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===lang?'true':'false');});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.set;try{localStorage.setItem('lang',lang);}catch(e){}render();});});
+document.querySelectorAll('[data-h]').forEach(function(b){b.addEventListener('click',function(){hi=+b.dataset.h;render();});});
+document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){si=+b.dataset.s;render();});});
+document.querySelectorAll('.card .plus').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.card'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'( − )':'( + )';});});
+function fit(){var w=window.innerWidth;document.querySelectorAll('.hero,.services,.whys,.reviews,.band,.about,.contact,.legal,.foot').forEach(function(h){h.style.zoom=(w>900&&w<1440)?(w/1440):'';});}
+fit();window.addEventListener('resize',fit);
+document.querySelectorAll('[data-ba]').forEach(function(ba){ba.querySelector('input').addEventListener('input',function(e){ba.style.setProperty('--p',e.target.value+'%');});});
+render();
+ document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){var d=document.getElementById('dlg-'+a.dataset.open);if(d&&d.showModal){e.preventDefault();d.showModal();}});});
+ document.querySelectorAll('dialog.doc').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close();});});
+(function(){
+ var f=document.getElementById('form');if(!f)return;
+ function msg(k){return T[lang][k]||T.mk[k];}
+ function mark(id,bad,k){var w=document.getElementById('fl-'+id),h=document.getElementById('h-'+id);w.classList.toggle('err',bad);document.getElementById('f-'+id).setAttribute('aria-invalid',String(bad));
+  if(id==='phone'){h.textContent=bad?msg('e_phone'):msg('f_phone_h');}else{h.hidden=!bad;h.textContent=bad?msg(k):'';}}
+ f.addEventListener('submit',function(e){e.preventDefault();
+  var n=document.getElementById('f-name').value.trim(),p=document.getElementById('f-phone').value.replace(/[^0-9+]/g,''),ok=document.getElementById('f-ok').checked;
+  var bn=n.length<2,bp=p.length<8,bs=!document.getElementById('f-svc').value,he=document.getElementById('h-ok');
+  mark('name',bn,'e_name');mark('phone',bp,'e_phone');mark('svc',bs,'e_svc');he.hidden=ok;he.textContent=ok?'':msg('e_ok');
+  var s=document.getElementById('status');
+  if(bn||bp||bs||!ok){s.hidden=true;(bn?document.getElementById('f-name'):bp?document.getElementById('f-phone'):bs?document.getElementById('f-svc'):document.getElementById('f-ok')).focus();return;}
+  /* Формуларот уште нема каде да испраќа: поврзи го со сервис за формулари пред објава. */
+  s.textContent=msg('f_demo');s.hidden=false;});
+ function openLegal(){var id=location.hash.slice(1);if(id==='privacy'||id==='terms'){var d=document.getElementById(id);if(d)d.open=true;}}
+ document.querySelectorAll('a[href="#privacy"],a[href="#terms"]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true;});});
+ window.addEventListener('hashchange',openLegal);openLegal();
+})();
+if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ var k=matchMedia('(max-width:768px)').matches?.6:1,gl=gsap.timeline({delay:.6,repeat:-1,repeatDelay:3});
+ document.querySelectorAll('.glint').forEach(function(g,n){var l=g.querySelectorAll('i'),m=n?k*.6:k;
+  gsap.set(l,{opacity:0,scale:0,rotation:function(i,t){return +t.dataset.r;},transformOrigin:'50% 50%'});
+  gl.fromTo(l,{opacity:0,scale:0,rotation:function(i,t){return +t.dataset.r;}},{opacity:1,scale:m,rotation:function(i,t){return +t.dataset.r+45;},duration:.5,ease:'power2.out',immediateRender:false},n*.35)
+    .to(l,{opacity:0,scale:m*1.5,rotation:function(i,t){return +t.dataset.r+90;},duration:.8,ease:'power2.in'},n*.35+.5);});
+ gsap.from('h1',{y:24,opacity:0,duration:.8,ease:'power2.out',stagger:.1});
+ gsap.from('.lead,.cta-row,.facts',{y:16,opacity:0,duration:.7,delay:.25,ease:'power2.out',stagger:.05});
+}
+</script>
+</body>
+</html>
