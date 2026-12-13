@@ -688,6 +688,8 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 if(!/^https?:$/.test(location.protocol)||/claude|anthropic/.test(h))return;
 var f=document.createElement('iframe');f.src=b.getAttribute('data-src');f.loading='lazy';f.title='Мапа на локацијата';f.referrerPolicy='no-referrer-when-downgrade';
 var l=b.querySelector('a');b.insertBefore(f,l);l.style.position='relative';b.style.alignItems='flex-end';})();
+
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.logo');if(!a)return;e.preventDefault();var m=document.querySelector('#menu .mclose');if(m&&!document.getElementById('menu').hidden)m.click();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search)});
 </script>
 </body>
 </html>
