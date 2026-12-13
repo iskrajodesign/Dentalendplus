@@ -118,7 +118,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 /* hero: bright photo across the whole width, white text */
 .hero{position:relative;background:var(--navy);color:var(--surface);overflow:hidden;min-height:800px;display:flex;flex-direction:column}
 .hero .photo{position:absolute;top:0;right:-150px;bottom:0;left:0;overflow:hidden}
-.hero .photo::before{content:"";position:absolute;top:0;left:min(0px,calc(50% - 890px));width:2602px;height:800px;background:url(img/hero-wide3.webp) 0 0/100% 100% no-repeat}
+.hero .photo::before{content:"";position:absolute;top:0;left:max(min(0px,calc(50% - 890px)),calc(100% - 1940px));width:2602px;height:800px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 160px);mask-image:linear-gradient(90deg,transparent 0,#000 160px);background:url(img/hero-wide3.webp) 0 0/100% 100% no-repeat}
 .hero{--hero-a:.8}
 .hero .photo::after{content:"";position:absolute;inset:0;--l:max(0px,calc((100% - 1590px)/2));background:linear-gradient(90deg,rgba(3,24,43,var(--hero-a)) 0,rgba(3,24,43,var(--hero-a)) calc(var(--l) + 520px),rgba(3,24,43,0) calc(var(--l) + 960px))}
 .hero .wrap{position:relative;width:100%}
@@ -399,7 +399,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 
 /* sjaj megju zabite */
 .glintbox{position:absolute;top:0;right:-150px;bottom:0;left:0;pointer-events:none;overflow:hidden}
-.glint{position:absolute;width:0;height:0;left:calc(min(0px,50% - 890px) + 1169px);top:515px}
+.glint{position:absolute;width:0;height:0;left:calc(max(min(0px,50% - 890px),100% - 1940px) + 1169px);top:515px}
 .glint.b{display:none}
 .glint i{position:absolute;left:0;top:0;display:block;opacity:0;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 50%,rgba(255,255,255,0))}
 .glint .g1{width:360px;margin-left:-180px}
