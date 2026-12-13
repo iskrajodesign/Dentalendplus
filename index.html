@@ -123,7 +123,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .hero .photo::after{content:"";position:absolute;inset:0;--l:max(0px,calc((100% - 1590px)/2));background:linear-gradient(90deg,rgba(3,24,43,var(--hero-a)) 0,rgba(3,24,43,var(--hero-a)) calc(var(--l) + 520px),rgba(3,24,43,0) calc(var(--l) + 960px))}
 .hero .wrap{position:relative;width:100%}
 .hero .logo small{color:rgba(247,244,241,.8)}
-.hero .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 120px;max-width:620px}
+.hero .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 92px;max-width:620px}
 .hero h1{font-size:72px;line-height:80px;max-width:560px;color:#fff;font-weight:500;-webkit-text-stroke:.8px #fff}
 .hero h1 em{font-style:normal;font-weight:500}
 .hero .lead{margin-top:32px;color:#fff;max-width:54ch;white-space:pre-line}
@@ -320,6 +320,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
 .sum dt{font:600 16px/24px var(--sans);color:var(--muted)}
 .sum dd{margin-top:2px;overflow-wrap:anywhere}
+#sum-msg-row{grid-column:1/-1}#sum-msg{white-space:pre-line}
 #wz-note{padding:16px 24px;border:1px solid #80766f;border-radius:4px;background:var(--tint);font-size:16px;line-height:24px}
 .wz-nav{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
 .wz-nav .sp{flex:1}
@@ -339,6 +340,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 #kontakt .head{margin-bottom:40px}
 .contact.info dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .contact.info .map{margin-top:48px;min-height:320px}
+.contact.info .head{margin-bottom:40px}
 @media (max-width:1224px){#kontakt.contact{padding:64px 0}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.pane[data-pane="2"],.sum{grid-template-columns:minmax(0,1fr)}.pane[data-pane="2"]>.fld.c{grid-column:1/-1}.contact.info dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact.info{padding:64px 0}}
 @media (max-width:768px){.form.wz{padding:24px;gap:24px}.chips{grid-template-columns:minmax(0,1fr)}.wz-nav{flex-wrap:wrap}.steps{width:100%;justify-content:space-between}.steps li span:not(.dot){display:none}.steps li.on span:not(.dot){display:inline}.steps li+li::before{width:20px;margin:0 8px}.wz-nav .sp{display:none}.wz-nav .btn{flex:1;justify-content:center}.contact.info dl{grid-template-columns:minmax(0,1fr)}}
 
@@ -501,7 +503,7 @@ dialog.doc .x:hover{background:var(--tint)}
 </div>
 </div></section>
 <section class="contact" id="kontakt"><div class="wrap">
-<div class="head"><p class="tag" data-i18n="ct_tag">Контакт</p><h2 data-i18n="ct_h">Оставете број, ние ве повикуваме</h2></div>
+<div class="head"><p class="tag" data-i18n="bk_tag">Закажи онлајн</p><h2 data-i18n="ct_h">Оставете број, ние ве повикуваме</h2></div>
 <form class="form wz" id="form" novalidate>
 <div class="wz-body">
 <div class="pane" data-pane="1">
@@ -526,19 +528,24 @@ dialog.doc .x:hover{background:var(--tint)}
 <p class="agree-err" id="h-ok" hidden></p>
 </div>
 <div class="pane" data-pane="3" hidden>
+<h3 class="wz-h" tabindex="-1" data-i18n="wz_send_h">Проверете и испратете</h3>
+<dl class="sum"><div><dt data-i18n="f_svc">Услуга</dt><dd id="sum-svc"></dd></div><div><dt data-i18n="f_name">Име и презиме</dt><dd id="sum-name"></dd></div><div><dt data-i18n="f_phone">Телефон</dt><dd id="sum-phone"></dd></div><div id="sum-msg-row" hidden><dt data-i18n="f_msg_l">Порака</dt><dd id="sum-msg"></dd></div></dl>
+</div>
+<div class="pane" data-pane="4" hidden>
 <h3 class="wz-h" tabindex="-1" data-i18n="wz_done_h">Барање за термин</h3>
-<dl class="sum"><div><dt data-i18n="f_svc">Услуга</dt><dd id="sum-svc"></dd></div><div><dt data-i18n="f_name">Име и презиме</dt><dd id="sum-name"></dd></div><div><dt data-i18n="f_phone">Телефон</dt><dd id="sum-phone"></dd></div></dl>
 <p class="note" id="wz-note" role="status"></p>
 </div>
 <div class="wz-nav"><ol class="steps" aria-label="Чекори">
 <li class="on" data-st="1"><span class="dot"></span><span data-i18n="st1">Услуга</span></li>
 <li data-st="2"><span class="dot"></span><span data-i18n="st2">Вашите податоци</span></li>
-<li data-st="3"><span class="dot"></span><span data-i18n="st3">Потврда</span></li>
+<li data-st="3"><span class="dot"></span><span data-i18n="st3">Испрати порака</span></li>
+<li data-st="4"><span class="dot"></span><span data-i18n="st4">Потврда</span></li>
 </ol><span class="sp"></span><button class="btn ghost" type="button" id="wz-back" hidden data-i18n="wz_back">Назад</button><button class="btn" type="button" id="wz-next" data-i18n="wz_next">Следно</button></div>
 </div>
 </form>
 </div></section>
 <section class="contact info" id="lokacija"><div class="wrap">
+<div class="head"><p class="tag" data-i18n="ct_info_h">Контакт податоци</p></div>
 <dl>
 <div><dt data-i18n="ct_addr">Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=RENTGEN%20ZA%20ZABI-Dentalend%20Plus%28Pazarce%20Gjorce%29%2C%20Skopje" target="_blank" rel="noopener"><span data-i18n="ct_addr_v">Кај Пазарчето Ѓорче Петров, Скопје</span><br><span data-i18n="ct_addr_todo">Бул. Партизански Одреди бр. 173, локал 752</span></a></dd></div>
 <div><dt data-i18n="f_phone">Телефон</dt><dd><a href="tel:+38977993380">077 993 380</a></dd></div>
@@ -551,7 +558,7 @@ dialog.doc .x:hover{background:var(--tint)}
 <footer class="foot"><div class="wrap">
 <div class="top">
 <div><a class="logo" href="#top"><img src="img/logo-sm.webp" width="832" height="168" alt="Dentalend Plus, стоматолошка ординација"></a><p><a href="https://www.google.com/maps/search/?api=1&query=RENTGEN%20ZA%20ZABI-Dentalend%20Plus%28Pazarce%20Gjorce%29%2C%20Skopje" target="_blank" rel="noopener" data-i18n="ct_addr_v">Кај Пазарчето Ѓорче Петров, Скопје</a><br><a href="tel:+38977993380">077 993 380</a><br><span data-i18n="ct_hours_v">Понеделник-петок, 10:00-18:00</span></p></div>
-<ul><li><a href="#uslugi" data-i18n="n2">Услуги</a></li><li><a href="#zosto" data-i18n="n_why">Зошто ние</a></li><li><a href="#recenzii" data-i18n="n_rev">Рецензии</a></li><li><a href="#zanas" data-i18n="n1">За нас</a></li><li><a href="#kontakt" data-i18n="ct_tag">Контакт</a></li></ul>
+<ul><li><a href="#uslugi" data-i18n="n2">Услуги</a></li><li><a href="#zosto" data-i18n="n_why">Зошто ние</a></li><li><a href="#recenzii" data-i18n="n_rev">Рецензии</a></li><li><a href="#zanas" data-i18n="n1">За нас</a></li><li><a href="#lokacija" data-i18n="ct_tag">Контакт</a></li></ul>
 <ul><li><a href="#kontakt" data-i18n="cta_nav">Закажи термин</a></li><li><a href="#privacy" data-open="privacy" data-i18n="ft_priv">Политика за приватност</a></li><li><a href="#terms" data-open="terms" data-i18n="ft_terms">Услови за користење</a></li></ul>
 </div>
 <div class="bot"><span>© 2026 Dentalend Plus</span><span data-i18n="ft_rights">Сите права задржани.</span></div>
@@ -588,7 +595,7 @@ T.mk.wz_s2='Контакт податоци';T.en.wz_s2='Contact details';T.sq.w
 T.mk.wz_done_h='Барање за термин';T.en.wz_done_h='Appointment request';T.sq.wz_done_h='Kërkesë për termin';
 T.mk.st1='Услуга';T.en.st1='Service';T.sq.st1='Shërbimi';
 T.mk.st2='Вашите податоци';T.en.st2='Your details';T.sq.st2='Të dhënat tuaja';
-T.mk.st3='Потврда';T.en.st3='Confirmation';T.sq.st3='Konfirmimi';
+T.mk.st3='Испрати порака';T.mk.st4='Потврда';T.mk.wz_send_h='Проверете и испратете';T.mk.f_msg_l='Порака';T.mk.f_send2='Испрати порака';T.en.st3='Send message';T.en.st4='Confirmation';T.en.wz_send_h='Check and send';T.en.f_msg_l='Message';T.en.f_send2='Send message';T.sq.st3='Dërgo mesazhin';T.sq.st4='Konfirmimi';T.sq.wz_send_h='Kontrolloni dhe dërgoni';T.sq.f_msg_l='Mesazhi';T.sq.f_send2='Dërgo mesazhin';
 T.mk.wz_next='Следно';T.en.wz_next='Next';T.sq.wz_next='Tjetra';
 T.mk.wz_back='Назад';T.en.wz_back='Back';T.sq.wz_back='Prapa';
 T.mk.wz_again='Ново барање';T.en.wz_again='New request';T.sq.wz_again='Kërkesë e re';
@@ -596,6 +603,8 @@ T.mk.f_email='Е-пошта (не е задолжително)';T.en.f_email='E-
 T.mk.wz_done_t='Ви благодариме. Ќе ве повикаме наскоро за да се договориме за термин.';T.en.wz_done_t='Thank you. We will call you shortly to agree on a time.';T.sq.wz_done_t="Faleminderit. Do t'ju telefonojmë së shpejti për të rënë dakord për termin.";
 T.mk.skip='Прејди на содржината';T.en.skip='Skip to content';T.sq.skip='Kalo te përmbajtja';
 T.mk.menu='Мени';T.en.menu='Menu';T.sq.menu='Menyja';
+T.mk.ct_info_h='Контакт податоци';T.en.ct_info_h='Contact details';T.sq.ct_info_h='Të dhënat e kontaktit';
+T.mk.bk_tag='Закажи онлајн';T.en.bk_tag='Book online';T.sq.bk_tag='Rezervoni online';
 T.mk.cl='Затвори';T.en.cl='Close';T.sq.cl='Mbyll';
 var hi=3,si=1;
 var lang='mk';try{lang=localStorage.getItem('lang')||'mk';}catch(e){} if(!T[lang])lang='mk';
@@ -611,7 +620,7 @@ document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('cl
 document.querySelectorAll('.card .plus').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.card'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'( − )':'( + )';});});
 function fit(){var z=document.getElementById('zf');if(z)z.remove();var w=window.innerWidth;document.querySelectorAll('.topbar,.hero,.services,.whys,.reviews,.band,.about,.contact,.legal,.foot').forEach(function(h){h.style.zoom=(w>1224&&w<1440)?(w/1440):'';});}
 fit();window.addEventListener('resize',fit);
-if('IntersectionObserver' in window){document.documentElement.classList.add('lz');var lzo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');lzo.unobserve(e.target);}});},{rootMargin:'600px 0px'});document.querySelectorAll('.card .ph,.rp,.ba .l,.aph,.chip i').forEach(function(e){lzo.observe(e);});}
+if('IntersectionObserver' in window){document.documentElement.classList.add('lz');var lzo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');lzo.unobserve(e.target);}});},{rootMargin:'1400px 0px'});document.querySelectorAll('.card .ph,.rp,.ba .l,.aph,.chip i').forEach(function(e){lzo.observe(e);});}
 document.querySelectorAll('[data-ba]').forEach(function(ba){ba.querySelector('input').addEventListener('input',function(e){ba.style.setProperty('--p',e.target.value+'%');});});
 render();
  document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){var d=document.getElementById('dlg-'+a.dataset.open);if(d&&d.showModal){e.preventDefault();d.showModal();}});});
@@ -628,8 +637,8 @@ render();
   f.querySelectorAll('.pane').forEach(function(p){p.hidden=+p.dataset.pane!==n;});
   f.querySelectorAll('.steps li').forEach(function(li){var i=+li.dataset.st;li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
   var back=document.getElementById('wz-back'),next=document.getElementById('wz-next');
-  back.hidden=n!==2;
-  setT(next,n===1?'wz_next':n===2?(CONNECTED?'f_send':'wz_next'):'wz_again');
+  back.hidden=!(n===2||n===3);
+  setT(next,n===1||n===2?'wz_next':n===3?'f_send2':'wz_again');
   var h=f.querySelector('.pane[data-pane="'+n+'"] .wz-h');if(h)h.focus({preventScroll:true});}
  function chosen(){var r=f.querySelector('input[name=svc]:checked');return r?r.closest('.chip').querySelector('span'):null;}
  function next(){
@@ -641,8 +650,9 @@ render();
    if(bn||bp||!ok){(bn?document.getElementById('f-name'):bp?document.getElementById('f-phone'):document.getElementById('f-ok')).focus();return;}
    document.getElementById('sum-svc').textContent=chosen().textContent;
    document.getElementById('sum-name').textContent=n;document.getElementById('sum-phone').textContent=document.getElementById('f-phone').value.trim();
-   setT(document.getElementById('wz-note'),CONNECTED?'wz_done_t':'f_demo');
+   var mv=document.getElementById('f-msg').value.trim();document.getElementById('sum-msg').textContent=mv;document.getElementById('sum-msg-row').hidden=!mv;
    show(3);return;}
+  if(step===3){setT(document.getElementById('wz-note'),CONNECTED?'wz_done_t':'f_demo');show(4);return;}
   f.reset();['name','phone'].forEach(function(id){mark(id,false,'');});document.getElementById('h-ok').hidden=true;show(1);}
  document.getElementById('wz-next').addEventListener('click',next);
  document.getElementById('wz-back').addEventListener('click',function(){if(step>1)show(step-1);});
