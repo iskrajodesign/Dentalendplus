@@ -47,8 +47,8 @@ button{font:inherit;cursor:pointer}
 .btn.sm{min-height:48px;padding:0 24px;font-size:16px}
 .btn.ghost{background:transparent;color:var(--navy)}
 .btn.ghost:hover{background:var(--tint)}
-.dark .btn{background:#80766f;border-color:#80766f;color:#fff}
-.dark .btn:hover{background:#97897f;border-color:#97897f}
+.dark .btn{background:#a4c933;border-color:#a4c933;color:#fff}
+
 .dark .btn.ghost{background:transparent;color:var(--surface);border-color:rgba(247,244,241,.5)}
 .dark .btn.ghost:hover{background:rgba(247,244,241,.12)}
 .cta-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
@@ -74,14 +74,14 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .stars{display:block;width:120px;height:20px;background:var(--surface);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cg id='s'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/g%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cg id='s'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/g%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/svg%3E") no-repeat}
 @media (max-width:768px){.pick .g{flex-wrap:wrap}}
 /* hero: bright photo across the whole width, white text */
-.hero{position:relative;background:var(--navy);color:var(--surface);overflow:hidden;min-height:900px;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--navy);color:var(--surface);overflow:hidden;min-height:864px;display:flex;flex-direction:column}
 .hero .photo{position:absolute;top:0;right:-150px;bottom:0;left:0;overflow:hidden}
-.hero .photo::before{content:"";position:absolute;top:-38px;left:min(calc(100% - 1961px),calc(50% - 1166px));width:2927px;height:938px;background:url(img/hero-wide3.jpg) 0 0/100% 100% no-repeat}
+.hero .photo::before{content:"";position:absolute;top:0;left:min(calc(100% - 1935px),calc(50% - 1140px));width:2810px;height:864px;background:url(img/hero-wide3.jpg) 0 0/100% 100% no-repeat}
 .hero .wrap{position:relative;width:100%}
 .hero .logo small{color:rgba(247,244,241,.8)}
 .hero .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 120px;max-width:620px}
-.hero h1{font-size:72px;line-height:80px;max-width:560px;color:#fff}
-.hero h1 em{font-style:normal;font-weight:400}
+.hero h1{font-size:72px;line-height:80px;max-width:560px;color:#fff;font-weight:500;-webkit-text-stroke:.8px #fff}
+.hero h1 em{font-style:normal;font-weight:500}
 .hero .lead{margin-top:32px;color:#fff;max-width:54ch;white-space:pre-line}
 .contact h2,.card .desc{white-space:pre-line}
 .eyebrow{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:24px}
@@ -131,7 +131,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .card.fund:hover{background:var(--navy-2);border-color:var(--navy-2)}
 .card.fund .num,.card.fund .desc{color:rgba(247,244,241,.8)}
 .card.fund .desc{display:block;max-width:520px;margin-bottom:24px}
-.card.fund .btn{background:#80766f;border-color:#80766f;color:#fff}
+.card.fund .btn{background:#a4c933;border-color:#a4c933;color:#fff}
 .card.fund .bottom{padding-top:0}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.card:nth-child(5),.card:nth-child(6){grid-column:auto}.services .head{flex-direction:column;align-items:flex-start;gap:24px}.services h2{font-size:48px;line-height:56px}}
 @media (max-width:768px){.services{padding:80px 0}.services .head{margin-bottom:40px}.services h2{font-size:40px;line-height:48px}.cards{grid-template-columns:1fr}.card{min-height:320px}}
@@ -154,7 +154,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .rc small{display:block;font:400 16px/24px var(--sans);color:var(--muted)}
 .rp{background:var(--navy-2);border-radius:4px;min-height:300px;color:rgba(247,244,241,.8);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:24px;display:flex;align-items:flex-end}
 .rp.big{grid-column:span 1;grid-row:span 2}
-.rp.doc{background:url(img/doctor.jpg) 60% 50%/cover no-repeat}
+.rp.doc{background:url(img/doctor.jpg) 100% 50%/cover no-repeat}
 .card .ph.pano{background:url(img/panorama.jpg) 50% 50%/cover no-repeat}
 .card .ph.pros{background:url(img/prosthetics.jpg) 50% 50%/cover no-repeat}
 .card .ph.surg{background:url(img/surgery.jpg) 50% 50%/cover no-repeat}
@@ -175,6 +175,10 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .ba{position:relative;height:440px;border-radius:4px;overflow:hidden;background:#d8cdc8;--p:50%;user-select:none}
 .ba .l{position:absolute;inset:0;display:flex;align-items:flex-end;padding:24px;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .ba .after{background:#e6dcd7;clip-path:inset(0 0 0 var(--p));justify-content:flex-end}
+.ba .l{background-size:cover;background-position:50% 50%;color:transparent;font-size:0;padding:0}
+.ba.b1 .l{background-image:url(img/b1-before.jpg)}.ba.b1 .after{background-image:url(img/b1-after.jpg)}
+.ba.b2 .l{background-image:url(img/b2-before.jpg)}.ba.b2 .after{background-image:url(img/b2-after.jpg)}
+.ba.b3 .l{background-image:url(img/b3-before.jpg)}.ba.b3 .after{background-image:url(img/b3-after.jpg)}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--navy);transform:translateX(-1px)}
 .ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--navy);color:var(--surface);display:flex;align-items:center;justify-content:center;font:500 18px/24px var(--sans);letter-spacing:.1em}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
@@ -194,8 +198,8 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .band .bcard{position:absolute;top:50%;left:8%;right:8%;transform:translateY(-50%);background:#020e1a;color:var(--surface);display:grid;grid-template-columns:1fr 1.2fr auto;gap:48px;align-items:center;padding:64px 56px}
 .band .bcard h2{font:400 48px/56px var(--serif);color:#fff}
 .band .bcard p{color:#fff;font-size:18px;line-height:28px}
-.band .btn{background:#80766f;border-color:#80766f;color:#fff;white-space:nowrap}
-.band .btn:hover{background:#97897f;border-color:#97897f}
+.band .btn{background:#a4c933;border-color:#a4c933;color:#fff;white-space:nowrap}
+
 .band .ctas{display:flex;flex-wrap:wrap;gap:16px}
 .band .btn.ghost{background:transparent;border-color:rgba(255,255,255,.6)}
 .band .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
@@ -216,6 +220,9 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .about .txt p{margin-top:24px;color:var(--muted);max-width:52ch}
 .about .txt p.first{margin-top:32px}
 .about .btn{margin-top:40px;align-self:flex-start}
+.about .btn{background:#a4c933;border-color:#a4c933;color:#fff}
+.dark .btn:not(.ghost):hover,.card.fund .btn:hover,.band .btn:not(.ghost):hover,.about .btn:hover{background:#fff;border-color:#a4c933;color:#a4c933}
+
 .ab-list{margin-top:32px}
 .ab-block{padding:24px 0;border-top:1px solid #cbbfb9}
 .ab-block:last-child{border-bottom:1px solid #cbbfb9}
@@ -250,6 +257,45 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .form .btn{justify-self:start}
 .status{padding:16px 24px;border:1px solid #80766f;border-radius:4px;background:var(--tint);font-size:16px;line-height:24px}
 .form [hidden],.contact [hidden]{display:none}
+.form.wz{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px}
+.wz-body{display:grid;gap:28px;min-width:0}
+.wz-h{font:400 28px/36px var(--serif);outline:none}
+.pane{display:grid;gap:20px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.chip{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #80766f;border-radius:4px;background:var(--surface);padding:6px 14px 6px 6px;font:500 16px/22px var(--sans);transition:background-color .15s,color .15s}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip i{flex:none;width:52px;height:52px;border-radius:2px;background-size:cover;background-position:50% 50%}
+.chip:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip:has(input:focus-visible){outline:2px solid var(--navy);outline-offset:2px}
+.pane[data-pane="2"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+.pane[data-pane="2"]>*{grid-column:1/-1}
+.pane[data-pane="2"]>.fld.c{grid-column:auto}
+.pane[data-pane="2"] textarea{min-height:88px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+.sum dt{font:600 16px/24px var(--sans);color:var(--muted)}
+.sum dd{margin-top:2px;overflow-wrap:anywhere}
+#wz-note{padding:16px 24px;border:1px solid #80766f;border-radius:4px;background:var(--tint);font-size:16px;line-height:24px}
+.wz-nav{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.wz-nav .sp{flex:1}
+.form.wz .wz-nav .btn{justify-self:auto}
+.steps{list-style:none;padding:0;margin:0;display:flex;align-items:center}
+.steps li{display:flex;align-items:center;gap:10px;font:500 16px/24px var(--sans);color:var(--muted)}
+.steps li+li::before{content:"";width:40px;height:1px;background:var(--line);margin:0 12px}
+.steps .dot{position:relative;flex:none;width:20px;height:20px;border:1px solid #80766f;border-radius:50%;background:var(--surface)}
+.steps li.on{color:var(--navy);font-weight:600}
+.steps li.on .dot{border-color:var(--navy)}
+.steps li.on .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--navy)}
+.steps li.done{color:var(--navy)}
+.steps li.done .dot{background:var(--navy);border-color:var(--navy)}
+.steps li.on::before,.steps li.done::before{background:var(--navy)}
+.contact.info{background:var(--surface);padding:96px 0}
+#kontakt.contact{padding:96px 0}
+#kontakt .head{margin-bottom:40px}
+.contact.info dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.contact.info .map{margin-top:48px;min-height:320px}
+@media (max-width:900px){#kontakt.contact{padding:64px 0}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.pane[data-pane="2"],.sum{grid-template-columns:minmax(0,1fr)}.pane[data-pane="2"]>.fld.c{grid-column:1/-1}.contact.info dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact.info{padding:64px 0}}
+@media (max-width:768px){.form.wz{padding:24px;gap:24px}.chips{grid-template-columns:minmax(0,1fr)}.wz-nav{flex-wrap:wrap}.steps{width:100%;justify-content:space-between}.steps li span:not(.dot){display:none}.steps li.on span:not(.dot){display:inline}.steps li+li::before{width:20px;margin:0 8px}.wz-nav .sp{display:none}.wz-nav .btn{flex:1;justify-content:center}.contact.info dl{grid-template-columns:minmax(0,1fr)}}
+
 
 /* правно */
 .legal{background:var(--surface);padding:96px 0}
@@ -363,8 +409,8 @@ dialog.doc .x:hover{background:var(--tint)}
 </div>
 </div></section>
 <section class="whys" id="zosto"><div class="wrap">
-<div class="head"><div><p class="tag" data-i18n="w_tag">Зошто Dentalend Plus</p><h2 data-i18n="w_h">Резултатот се гледа</h2></div><p class="note" data-i18n="w_note"></p></div>
-<div class="trio"><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b1">Слика: пред 1</div><div class="l after" data-i18n="w_a1">Слика: потоа 1</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 1"></div><figcaption><h3 data-i18n="w_t1"></h3><p class="q" data-i18n="w_q1"></p><p class="by" data-i18n="w_n1"></p></figcaption></figure><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b2">Слика: пред 2</div><div class="l after" data-i18n="w_a2">Слика: потоа 2</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 2"></div><figcaption><h3 data-i18n="w_t2"></h3><p class="q" data-i18n="w_q2"></p><p class="by" data-i18n="w_n2"></p></figcaption></figure><figure class="bc"><div class="ba" data-ba><div class="l" data-i18n="w_b3">Слика: пред 3</div><div class="l after" data-i18n="w_a3">Слика: потоа 3</div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 3"></div><figcaption><h3 data-i18n="w_t3"></h3><p class="q" data-i18n="w_q3"></p><p class="by" data-i18n="w_n3"></p></figcaption></figure></div>
+<div class="head"><div><p class="tag" data-i18n="w_tag">Зошто Dentalend Plus</p><h2 data-i18n="w_h">Резултатот се гледа</h2></div></div>
+<div class="trio"><figure class="bc"><div class="ba b1" data-ba><div class="l"></div><div class="l after"></div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 1"></div><figcaption><h3 data-i18n="w_t1"></h3><p class="q" data-i18n="w_q1"></p><p class="by" data-i18n="w_n1"></p></figcaption></figure><figure class="bc"><div class="ba b2" data-ba><div class="l"></div><div class="l after"></div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 2"></div><figcaption><h3 data-i18n="w_t2"></h3><p class="q" data-i18n="w_q2"></p><p class="by" data-i18n="w_n2"></p></figcaption></figure><figure class="bc"><div class="ba b3" data-ba><div class="l"></div><div class="l after"></div><div class="bar"></div><div class="knob" aria-hidden="true">&lt;&gt;</div><input type="range" min="0" max="100" value="50" aria-label="Пред и потоа 3"></div><figcaption><h3 data-i18n="w_t3"></h3><p class="q" data-i18n="w_q3"></p><p class="by" data-i18n="w_n3"></p></figcaption></figure></div>
 <p class="hint" data-i18n="w_hint"></p>
 </div></section>
 <section class="reviews" id="recenzii"><div class="wrap">
@@ -379,6 +425,8 @@ dialog.doc .x:hover{background:var(--tint)}
 <div class="rp photo" role="img" aria-label="Насмеано дете"></div>
 </div>
 </div></section>
+<section class="band" id="termin"><div class="split"><div class="bph" role="img" aria-label="Слика од ординацијата"></div><div class="bnavy"></div>
+<div class="bcard"><h2 data-i18n="b_h">Закажете термин</h2><p data-i18n="b_t"></p><div class="ctas"><a class="btn" href="#kontakt" data-i18n="cta_nav">Закажете онлајн</a><a class="btn ghost" href="tel:+38977993380">077 993 380</a></div></div></div></section>
 <section class="about" id="zanas"><div class="wrap grid">
 <div class="aph doc" role="img" aria-label="Слика од д-р Михајло во ординацијата" data-i18n="ab_ph">Слика: д-р Михајло во ординацијата</div>
 <div class="txt">
@@ -388,12 +436,45 @@ dialog.doc .x:hover{background:var(--tint)}
 <a class="btn" href="#kontakt" data-i18n="cta_nav">Закажи термин</a>
 </div>
 </div></section>
-<section class="band" id="termin"><div class="split"><div class="bph" role="img" aria-label="Слика од ординацијата"></div><div class="bnavy"></div>
-<div class="bcard"><h2 data-i18n="b_h">Закажете термин</h2><p data-i18n="b_t"></p><div class="ctas"><a class="btn" href="#kontakt" data-i18n="cta_nav">Закажете онлајн</a><a class="btn ghost" href="tel:+38977993380">077 993 380</a></div></div></div></section>
 <section class="contact" id="kontakt"><div class="wrap">
 <div class="head"><p class="tag" data-i18n="ct_tag">Контакт</p><h2 data-i18n="ct_h">Оставете број, ние ве повикуваме</h2></div>
-<div class="grid">
-<div>
+<form class="form wz" id="form" novalidate>
+<div class="wz-body">
+<div class="pane" data-pane="1">
+<h3 class="wz-h" tabindex="-1" data-i18n="wz_s1">Изберете услуга</h3>
+<div class="chips" role="radiogroup" aria-labelledby="wz-lbl">
+<label class="chip"><input type="radio" name="svc" value="1"><i style="background-image:url(img/panorama.jpg)"></i><span data-i18n="s1_t">Дигитална панорама</span></label>
+<label class="chip"><input type="radio" name="svc" value="2"><i style="background-image:url(img/prosthetics.jpg)"></i><span data-i18n="s2_t">Протетика</span></label>
+<label class="chip"><input type="radio" name="svc" value="3"><i style="background-image:url(img/surgery.jpg)"></i><span data-i18n="s3_t">Орална хирургија</span></label>
+<label class="chip"><input type="radio" name="svc" value="4"><i style="background-image:url(img/kids.jpg)"></i><span data-i18n="s4_t">Детска стоматологија</span></label>
+<label class="chip"><input type="radio" name="svc" value="5"><i style="background-image:url(img/cleaning.jpg)"></i><span data-i18n="s5_t">Чистење и полирање</span></label>
+</div>
+<p class="agree-err" id="h-svc" hidden></p>
+</div>
+<div class="pane" data-pane="2" hidden>
+<h3 class="wz-h" tabindex="-1" data-i18n="wz_s2">Контакт податоци</h3>
+<p class="help" data-i18n="f_req">* Задолжително поле</p>
+<div class="fld c" id="fl-name"><label for="f-name"><span data-i18n="f_name">Име и презиме</span> <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" autocomplete="name" aria-required="true" aria-describedby="h-name"><p class="help" id="h-name" hidden></p></div>
+<div class="fld c" id="fl-phone"><label for="f-phone"><span data-i18n="f_phone">Телефон</span> <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" aria-required="true" aria-describedby="h-phone"><p class="help" id="h-phone" data-i18n="f_phone_h">На пример 070 123 456.</p></div>
+<div class="fld c"><label for="f-mail" data-i18n="f_email">Е-пошта (не е задолжително)</label><input id="f-mail" type="email" autocomplete="email"></div>
+<div class="fld"><label for="f-msg" data-i18n="f_msg">Порака (не е задолжително)</label><textarea id="f-msg"></textarea></div>
+<label class="agree"><input type="checkbox" id="f-ok" aria-describedby="h-ok"><span><span data-i18n="f_ok">Се согласувам ординацијата да ги користи овие податоци за да ме контактира за термин.</span> <a href="#privacy" data-open="privacy" data-i18n="ft_priv">Политика за приватност</a></span></label>
+<p class="agree-err" id="h-ok" hidden></p>
+</div>
+<div class="pane" data-pane="3" hidden>
+<h3 class="wz-h" tabindex="-1" data-i18n="wz_done_h">Барање за термин</h3>
+<dl class="sum"><div><dt data-i18n="f_svc">Услуга</dt><dd id="sum-svc"></dd></div><div><dt data-i18n="f_name">Име и презиме</dt><dd id="sum-name"></dd></div><div><dt data-i18n="f_phone">Телефон</dt><dd id="sum-phone"></dd></div></dl>
+<p class="note" id="wz-note" role="status"></p>
+</div>
+<div class="wz-nav"><ol class="steps" aria-label="Чекори">
+<li class="on" data-st="1"><span class="dot"></span><span data-i18n="st1">Услуга</span></li>
+<li data-st="2"><span class="dot"></span><span data-i18n="st2">Вашите податоци</span></li>
+<li data-st="3"><span class="dot"></span><span data-i18n="st3">Потврда</span></li>
+</ol><span class="sp"></span><button class="btn ghost" type="button" id="wz-back" hidden data-i18n="wz_back">Назад</button><button class="btn" type="button" id="wz-next" data-i18n="wz_next">Следно</button></div>
+</div>
+</form>
+</div></section>
+<section class="contact info" id="lokacija"><div class="wrap">
 <dl>
 <div><dt data-i18n="ct_addr">Адреса</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=RENTGEN%20ZA%20ZABI-Dentalend%20Plus%28Pazarce%20Gjorce%29%2C%20Skopje" target="_blank" rel="noopener"><span data-i18n="ct_addr_v">Кај Пазарчето Ѓорче Петров, Скопје</span><br><span data-i18n="ct_addr_todo">Бул. Партизански Одреди бр. 173, локал 752</span></a></dd></div>
 <div><dt data-i18n="f_phone">Телефон</dt><dd><a href="tel:+38977993380">077 993 380</a></dd></div>
@@ -401,19 +482,6 @@ dialog.doc .x:hover{background:var(--tint)}
 <div><dt data-i18n="ct_mail">Е-пошта</dt><dd><a href="mailto:dentalendplus@hotmail.com">dentalendplus@hotmail.com</a></dd></div>
 </dl>
 <div class="aph map" id="mapbox" data-src="https://www.google.com/maps?q=RENTGEN%20ZA%20ZABI-Dentalend%20Plus%28Pazarce%20Gjorce%29%2C%20Skopje&output=embed"><a href="https://www.google.com/maps/search/?api=1&query=RENTGEN%20ZA%20ZABI-Dentalend%20Plus%28Pazarce%20Gjorce%29%2C%20Skopje" target="_blank" rel="noopener" data-i18n="ct_map">Отвори ја локацијата во Google Maps</a></div>
-</div>
-<form class="form" id="form" novalidate>
-<p class="help" data-i18n="f_req">* Задолжително поле</p>
-<div class="fld" id="fl-name"><label for="f-name"><span data-i18n="f_name">Име и презиме</span> <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" autocomplete="name" aria-required="true" aria-describedby="h-name"><p class="help" id="h-name" hidden></p></div>
-<div class="fld" id="fl-phone"><label for="f-phone"><span data-i18n="f_phone">Телефон</span> <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" aria-required="true" aria-describedby="h-phone"><p class="help" id="h-phone" data-i18n="f_phone_h">На пример 070 123 456.</p></div>
-<div class="fld" id="fl-svc"><label for="f-svc"><span data-i18n="f_svc">Услуга</span> <span class="req" aria-hidden="true">*</span></label><select id="f-svc" aria-required="true" aria-describedby="h-svc"><option value="" data-i18n="f_o0">Изберете услуга</option><option data-i18n="s1_t">Дигитална панорама</option><option data-i18n="s2_t">Протетика</option><option data-i18n="s3_t">Орална хирургија</option><option data-i18n="s4_t">Детска стоматологија</option><option data-i18n="s5_t">Чистење и полирање</option><option data-i18n="f_o9">Сè уште не знам</option></select><p class="help" id="h-svc" hidden></p></div>
-<div class="fld"><label for="f-msg" data-i18n="f_msg">Порака (не е задолжително)</label><textarea id="f-msg"></textarea></div>
-<label class="agree"><input type="checkbox" id="f-ok" aria-describedby="h-ok"><span><span data-i18n="f_ok">Се согласувам ординацијата да ги користи овие податоци за да ме контактира за термин.</span> <a href="#privacy" data-open="privacy" data-i18n="ft_priv">Политика за приватност</a></span></label>
-<p class="agree-err" id="h-ok" hidden></p>
-<button class="btn" type="submit" data-i18n="f_send">Испратете барање</button>
-<p class="status" id="status" role="status" hidden></p>
-</form>
-</div>
 </div></section>
 <footer class="foot"><div class="wrap">
 <div class="top">
@@ -450,6 +518,17 @@ tu1:"Përmbajtja e faqes është informative. Nuk e zëvendëson kontrollin te s
 for(var xl in X){for(var xk in X[xl])T[xl][xk]=X[xl][xk];}
 T.mk.w_hint='Повлечете за да видите колку успешно ги решаваме вашите проблеми.';T.en.w_hint='Drag to see how well we solve your problems.';T.sq.w_hint='Tërhiqni për të parë sa mirë i zgjidhim problemet tuaja.';
 T.mk.r_link='Google рецензии';T.en.r_link='Google reviews';T.sq.r_link='Vlerësimet në Google';
+T.mk.wz_s1='Изберете услуга';T.en.wz_s1='Select service';T.sq.wz_s1='Zgjidhni shërbimin';
+T.mk.wz_s2='Контакт податоци';T.en.wz_s2='Contact details';T.sq.wz_s2='Të dhënat e kontaktit';
+T.mk.wz_done_h='Барање за термин';T.en.wz_done_h='Appointment request';T.sq.wz_done_h='Kërkesë për termin';
+T.mk.st1='Услуга';T.en.st1='Service';T.sq.st1='Shërbimi';
+T.mk.st2='Вашите податоци';T.en.st2='Your details';T.sq.st2='Të dhënat tuaja';
+T.mk.st3='Потврда';T.en.st3='Confirmation';T.sq.st3='Konfirmimi';
+T.mk.wz_next='Следно';T.en.wz_next='Next';T.sq.wz_next='Tjetra';
+T.mk.wz_back='Назад';T.en.wz_back='Back';T.sq.wz_back='Prapa';
+T.mk.wz_again='Ново барање';T.en.wz_again='New request';T.sq.wz_again='Kërkesë e re';
+T.mk.f_email='Е-пошта (не е задолжително)';T.en.f_email='E-mail (optional)';T.sq.f_email='Email (jo i detyrueshëm)';
+T.mk.wz_done_t='Ви благодариме. Ќе ве повикаме наскоро за да се договориме за термин.';T.en.wz_done_t='Thank you. We will call you shortly to agree on a time.';T.sq.wz_done_t="Faleminderit. Do t'ju telefonojmë së shpejti për të rënë dakord për termin.";
 T.mk.cl='Затвори';T.en.cl='Close';T.sq.cl='Mbyll';
 var hi=3,si=1;
 var lang='mk';try{lang=localStorage.getItem('lang')||'mk';}catch(e){} if(!T[lang])lang='mk';
@@ -471,17 +550,36 @@ render();
  document.querySelectorAll('dialog.doc').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close();});});
 (function(){
  var f=document.getElementById('form');if(!f)return;
+ var CONNECTED=false; /* Формуларот уште нема каде да испраќа: поврзи го со сервис за формулари, па сменете во true. */
+ var step=1;
  function msg(k){return T[lang][k]||T.mk[k];}
+ function setT(el,k){el.setAttribute('data-i18n',k);el.textContent=msg(k);}
  function mark(id,bad,k){var w=document.getElementById('fl-'+id),h=document.getElementById('h-'+id);w.classList.toggle('err',bad);document.getElementById('f-'+id).setAttribute('aria-invalid',String(bad));
   if(id==='phone'){h.textContent=bad?msg('e_phone'):msg('f_phone_h');}else{h.hidden=!bad;h.textContent=bad?msg(k):'';}}
- f.addEventListener('submit',function(e){e.preventDefault();
-  var n=document.getElementById('f-name').value.trim(),p=document.getElementById('f-phone').value.replace(/[^0-9+]/g,''),ok=document.getElementById('f-ok').checked;
-  var bn=n.length<2,bp=p.length<8,bs=!document.getElementById('f-svc').value,he=document.getElementById('h-ok');
-  mark('name',bn,'e_name');mark('phone',bp,'e_phone');mark('svc',bs,'e_svc');he.hidden=ok;he.textContent=ok?'':msg('e_ok');
-  var s=document.getElementById('status');
-  if(bn||bp||bs||!ok){s.hidden=true;(bn?document.getElementById('f-name'):bp?document.getElementById('f-phone'):bs?document.getElementById('f-svc'):document.getElementById('f-ok')).focus();return;}
-  /* Формуларот уште нема каде да испраќа: поврзи го со сервис за формулари пред објава. */
-  s.textContent=msg('f_demo');s.hidden=false;});
+ function show(n){step=n;
+  f.querySelectorAll('.pane').forEach(function(p){p.hidden=+p.dataset.pane!==n;});
+  f.querySelectorAll('.steps li').forEach(function(li){var i=+li.dataset.st;li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+  var back=document.getElementById('wz-back'),next=document.getElementById('wz-next');
+  back.hidden=n!==2;
+  setT(next,n===1?'wz_next':n===2?'f_send':'wz_again');
+  var h=f.querySelector('.pane[data-pane="'+n+'"] .wz-h');if(h)h.focus({preventScroll:true});}
+ function chosen(){var r=f.querySelector('input[name=svc]:checked');return r?r.closest('.chip').querySelector('span'):null;}
+ function next(){
+  if(step===1){var c=chosen(),he=document.getElementById('h-svc');he.hidden=!!c;he.textContent=c?'':msg('e_svc');if(c)show(2);return;}
+  if(step===2){
+   var n=document.getElementById('f-name').value.trim(),p=document.getElementById('f-phone').value.replace(/[^0-9+]/g,''),ok=document.getElementById('f-ok').checked;
+   var bn=n.length<2,bp=p.length<8,he=document.getElementById('h-ok');
+   mark('name',bn,'e_name');mark('phone',bp,'e_phone');he.hidden=ok;he.textContent=ok?'':msg('e_ok');
+   if(bn||bp||!ok){(bn?document.getElementById('f-name'):bp?document.getElementById('f-phone'):document.getElementById('f-ok')).focus();return;}
+   document.getElementById('sum-svc').textContent=chosen().textContent;
+   document.getElementById('sum-name').textContent=n;document.getElementById('sum-phone').textContent=document.getElementById('f-phone').value.trim();
+   setT(document.getElementById('wz-note'),CONNECTED?'wz_done_t':'f_demo');
+   show(3);return;}
+  f.reset();['name','phone'].forEach(function(id){mark(id,false,'');});document.getElementById('h-ok').hidden=true;show(1);}
+ document.getElementById('wz-next').addEventListener('click',next);
+ document.getElementById('wz-back').addEventListener('click',function(){if(step>1)show(step-1);});
+ f.addEventListener('submit',function(e){e.preventDefault();next();});
+ f.querySelectorAll('input[name=svc]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('h-svc').hidden=true;});});
  function openLegal(){var id=location.hash.slice(1);if(id==='privacy'||id==='terms'){var d=document.getElementById(id);if(d)d.open=true;}}
  document.querySelectorAll('a[href="#privacy"],a[href="#terms"]').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true;});});
  window.addEventListener('hashchange',openLegal);openLegal();
