@@ -678,7 +678,7 @@ render();
  document.querySelectorAll('dialog.doc').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close();});});
 (function(){
  var f=document.getElementById('form');if(!f)return;
- var ENDPOINT='https://formsubmit.co/ajax/iskrajodesign@gmail.com',sending=false;
+ var ENDPOINT='https://formsubmit.co/ajax/iskra.jovanovik@gmail.com',sending=false;
  var step=1;
  function msg(k){return T[lang][k]||T.mk[k];}
  function setT(el,k){el.setAttribute('data-i18n',k);el.textContent=msg(k);}
@@ -727,7 +727,7 @@ render();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<2){say('ml_bad');return;}
   busy=true;btn.disabled=true;
   var ac=new AbortController(),to=setTimeout(function(){ac.abort();},7000);
-  fetch('https://formsubmit.co/ajax/iskrajodesign@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Порака од сајтот Dentalend Plus (е-пошта)',_template:'table',_captcha:'false',_replyto:m,'Е-пошта':m,'Порака':t})})
+  fetch('https://formsubmit.co/ajax/iskra.jovanovik@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Порака од сајтот Dentalend Plus (е-пошта)',_template:'table',_captcha:'false',_replyto:m,'Е-пошта':m,'Порака':t})})
   .then(function(r){clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0;});})
   .then(function(){say('ml_ok');f.reset();}).catch(function(e){clearTimeout(to);if(e&&e.name==='AbortError'){say('ml_slow');f.reset();}else say('ml_err');}).then(function(){busy=false;btn.disabled=false;});});})();
 (function(){var g=document.querySelector('.rgrid'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext');if(!g||!pv||!nx)return;
