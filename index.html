@@ -160,27 +160,28 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .services .tag{font:500 15px/24px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .services h2{font:400 56px/64px var(--serif);max-width:800px}
 .services .note{max-width:360px;color:var(--muted);font-size:18px;line-height:28px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;min-height:376px;display:flex;flex-direction:column;transition:background-color .15s,border-color .15s}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:16px;transition:background-color .15s,border-color .15s}
 .card:hover{background:#fbf9f7;border-color:var(--taupe)}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.card .ph{width:160px;height:120px;border-radius:4px;background:#d8cdc8;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px;display:flex;align-items:flex-end}
-.card .plus{min-width:48px;min-height:48px;border:0;background:transparent;color:var(--ink);font:500 18px/24px var(--sans);letter-spacing:.1em;white-space:nowrap;transition:color .15s}
-.card .plus:hover{color:var(--taupe)}
-.card .bottom{margin-top:auto;padding-top:48px}
-.card .num{display:block;color:var(--muted);font:400 16px/24px var(--sans);margin-bottom:8px}
-.card h3{font:500 28px/36px var(--sans)}
-.card .desc{display:none;margin-top:16px;color:var(--muted);font-size:18px;line-height:28px}
-.card.open .desc{display:block}
+.card .top{display:block}
+.card .ph{width:100%;height:auto;aspect-ratio:16/10;border-radius:4px;background:#d8cdc8;color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px;display:flex;align-items:flex-end}
+.card .bottom{margin-top:0;padding:4px 8px 8px}
+.card .num{display:block;color:var(--muted);font:400 16px/24px var(--sans);margin-bottom:4px}
+.card h3{font:500 24px/32px var(--sans)}
+.card .desc{display:block;margin-top:8px;color:var(--muted);font-size:16px;line-height:24px}
 .card:nth-child(5),.card:nth-child(6){grid-column:span 2}
-.card.fund{background:var(--navy);border-color:var(--navy);color:var(--surface);justify-content:flex-end}
+.card:nth-child(5){flex-direction:row;align-items:stretch}
+.card:nth-child(5) .top{flex:0 0 46%;display:flex}
+.card:nth-child(5) .ph{aspect-ratio:auto;height:auto;flex:1;min-height:180px}
+.card:nth-child(5) .bottom{align-self:center}
+.card.fund{background:var(--navy);border-color:var(--navy);color:var(--surface);justify-content:center;padding:32px}
 .card.fund:hover{background:var(--navy-2);border-color:var(--navy-2)}
 .card.fund .num,.card.fund .desc{color:rgba(247,244,241,.8)}
 .card.fund .desc{display:block;max-width:520px;margin-bottom:24px}
 .card.fund .btn{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
-.card.fund .bottom{padding-top:0}
-@media (max-width:1224px){.cards{grid-template-columns:repeat(2,1fr)}.card:nth-child(5),.card:nth-child(6){grid-column:auto}.services .head{flex-direction:column;align-items:flex-start;gap:24px}.services h2{font-size:48px;line-height:56px}}
-@media (max-width:768px){.services{padding:80px 0}.services .head{margin-bottom:40px}.services h2{font-size:40px;line-height:48px}.cards{grid-template-columns:1fr}.card{min-height:320px}}
+.card.fund .bottom{padding:0}
+@media (max-width:1224px){.cards{grid-template-columns:repeat(2,1fr)}.card:nth-child(5),.card:nth-child(6){grid-column:auto}.card:nth-child(5){flex-direction:column}.card:nth-child(5) .top{flex:none;display:block}.card:nth-child(5) .ph{aspect-ratio:16/10;flex:none}.card:nth-child(5) .bottom{align-self:auto}.services .head{flex-direction:column;align-items:flex-start;gap:24px}.services h2{font-size:48px;line-height:56px}}
+@media (max-width:768px){.services{padding:80px 0}.services .head{margin-bottom:40px}.services h2{font-size:40px;line-height:48px}.cards{grid-template-columns:1fr}.card.fund{padding:24px}}
 
 /* рецензии */
 .reviews{background:var(--navy);color:var(--surface);padding:160px 0}
@@ -244,7 +245,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .band .split{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:560px}
 .band .bph{background:var(--tint);color:var(--muted);font:500 14px/20px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:24px;display:flex;align-items:flex-end}
 .band .bnavy{background:var(--tint)}
-.band .bcard{position:absolute;top:50%;left:max(80px,calc((100% - 1440px)/2 + 80px));right:max(80px,calc((100% - 1440px)/2 + 80px));transform:translateY(-50%);background:#2c4a66;color:var(--surface);display:grid;grid-template-columns:1fr 1.2fr auto;gap:48px;align-items:center;padding:64px 56px}
+.band .bcard{position:absolute;top:50%;left:max(80px,calc((100% - 1440px)/2 + 80px));right:max(80px,calc((100% - 1440px)/2 + 80px));transform:translateY(-50%);background:#2c4a66;color:var(--surface);border-radius:4px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:48px;align-items:center;padding:64px 56px}
 .band .bcard h2{font:400 48px/56px var(--serif);color:#fff}
 .band .bcard p{color:#fff;font-size:18px;line-height:28px}
 .band .btn{background:var(--cta);border-color:var(--cta);color:var(--on-cta);white-space:nowrap}
@@ -314,7 +315,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .chip{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #80766f;border-radius:4px;background:var(--surface);padding:6px 14px 6px 6px;font:500 16px/22px var(--sans);transition:background-color .15s,color .15s}
 .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip i{flex:none;width:52px;height:52px;border-radius:2px;background-size:cover;background-position:50% 50%}
+.chip i{flex:none;width:52px;height:52px;border-radius:4px;background-size:cover;background-position:50% 50%}
 .chip:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
 .chip:has(input:focus-visible){outline:2px solid var(--navy);outline-offset:2px}
 .pane[data-pane="2"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
@@ -450,7 +451,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .pane{grid-template-columns:minmax(0,1fr)}
 .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chip{flex-direction:column;align-items:stretch;gap:0;padding:0;text-align:center;overflow:hidden}
-.chip i{width:100%;height:auto;aspect-ratio:4/3;border-radius:0}
+.chip i{width:100%;height:auto;aspect-ratio:4/3;border-radius:4px}
 .chip span{display:block;padding:10px 8px;font-size:15px;line-height:20px;overflow-wrap:anywhere}
 .chip:last-child{grid-column:1/-1}
 .chip:last-child i{aspect-ratio:16/7}
@@ -466,7 +467,7 @@ h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .rating .stars{flex:none}
 }
 /* прозорец за правен текст */
-dialog.doc{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:48px;width:min(720px,calc(100% - 40px));max-height:calc(100vh - 80px);overflow:auto;margin:auto}
+dialog.doc{border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);padding:48px;width:min(720px,calc(100% - 40px));max-height:calc(100vh - 80px);overflow:auto;margin:auto}
 dialog.doc::backdrop{background:rgba(3,24,43,.72)}
 dialog.doc h2{font:400 32px/40px var(--serif);padding-right:48px}
 dialog.doc p{margin-top:16px;font-size:16px;line-height:24px;color:var(--muted);max-width:65ch}
@@ -513,11 +514,11 @@ dialog.doc .x:hover{background:var(--tint)}
 <section class="services" id="uslugi"><div class="wrap">
 <div class="head"><div><p class="tag" data-i18n="sv_tag">Услуги</p><h2 data-i18n="sv_h">Имаме третмани и за возрасни и за деца</h2></div></div>
 <div class="cards">
-<article class="card"><div class="top"><div class="ph pano" role="img" aria-label="Дигитална панорама"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(1)</span><h3 data-i18n="s1_t"></h3><p class="desc" data-i18n="s1_d"></p></div></article>
-<article class="card"><div class="top"><div class="ph pros" role="img" aria-label="Протетика"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(2)</span><h3 data-i18n="s2_t"></h3><p class="desc" data-i18n="s2_d"></p></div></article>
-<article class="card"><div class="top"><div class="ph surg" role="img" aria-label="Орална хирургија"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(3)</span><h3 data-i18n="s3_t"></h3><p class="desc" data-i18n="s3_d"></p></div></article>
-<article class="card"><div class="top"><div class="ph kids" role="img" aria-label="Детска стоматологија"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(4)</span><h3 data-i18n="s4_t"></h3><p class="desc" data-i18n="s4_d"></p></div></article>
-<article class="card"><div class="top"><div class="ph clean" role="img" aria-label="Чистење и полирање"></div><button class="plus" aria-expanded="false" aria-label="Повеќе">( + )</button></div><div class="bottom"><span class="num">(5)</span><h3 data-i18n="s5_t"></h3><p class="desc" data-i18n="s5_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph pano" role="img" aria-label="Дигитална панорама"></div></div><div class="bottom"><span class="num">(1)</span><h3 data-i18n="s1_t"></h3><p class="desc" data-i18n="s1_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph pros" role="img" aria-label="Протетика"></div></div><div class="bottom"><span class="num">(2)</span><h3 data-i18n="s2_t"></h3><p class="desc" data-i18n="s2_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph surg" role="img" aria-label="Орална хирургија"></div></div><div class="bottom"><span class="num">(3)</span><h3 data-i18n="s3_t"></h3><p class="desc" data-i18n="s3_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph kids" role="img" aria-label="Детска стоматологија"></div></div><div class="bottom"><span class="num">(4)</span><h3 data-i18n="s4_t"></h3><p class="desc" data-i18n="s4_d"></p></div></article>
+<article class="card"><div class="top"><div class="ph clean" role="img" aria-label="Чистење и полирање"></div></div><div class="bottom"><span class="num">(5)</span><h3 data-i18n="s5_t"></h3><p class="desc" data-i18n="s5_d"></p></div></article>
 <article class="card fund"><div class="bottom"><span class="num">(6)</span><h3 data-i18n="s6_t"></h3><p class="desc" data-i18n="s6_d"></p><a class="btn" href="tel:+38977993380">077 993 380</a></div></article>
 </div>
 </div></section>
@@ -651,7 +652,7 @@ T.mk.wz_next='Следно';T.en.wz_next='Next';T.sq.wz_next='Tjetra';
 T.mk.wz_back='Назад';T.en.wz_back='Back';T.sq.wz_back='Prapa';
 T.mk.wz_again='Ново барање';T.en.wz_again='New request';T.sq.wz_again='Kërkesë e re';
 T.mk.f_email='Е-пошта (не е задолжително)';T.en.f_email='E-mail (optional)';T.sq.f_email='Email (jo i detyrueshëm)';
-T.mk.ml_h='Испратете порака';T.mk.ml_from='Вашата е-пошта';T.mk.ml_msg='Порака';T.mk.ml_send='Испрати';T.mk.ml_ok='Ви благодариме, пораката е испратена.';T.mk.ml_bad='Внесете е-пошта и порака.';T.mk.ml_err='Пораката не успеа да се испрати. Обидете се повторно.';T.en.ml_h='Send a message';T.en.ml_from='Your email';T.en.ml_msg='Message';T.en.ml_send='Send';T.en.ml_ok='Thank you, your message was sent.';T.en.ml_bad='Enter your email and a message.';T.en.ml_err='The message could not be sent. Please try again.';T.sq=T.sq||{};T.sq.ml_h='Dërgoni një mesazh';T.sq.ml_from='Emaili juaj';T.sq.ml_msg='Mesazhi';T.sq.ml_send='Dërgo';T.sq.ml_ok='Faleminderit, mesazhi u dërgua.';T.sq.ml_bad='Shkruani emailin dhe mesazhin.';T.sq.ml_err='Mesazhi nuk u dërgua. Provoni përsëri.';T.mk.wz_sending='Се испраќа пораката...';T.en.wz_sending='Sending your message...';T.sq.wz_sending='Mesazhi po dërgohet...';T.mk.wz_err='Пораката не успеа да се испрати. Јавете ни се на 077 993 380.';T.en.wz_err='Your message could not be sent. Please call us on 077 993 380.';T.sq=T.sq||{};T.sq.wz_err='Mesazhi nuk u dërgua. Na telefononi në 077 993 380.';T.mk.wz_done_t='Ви благодариме. Ќе ве повикаме наскоро за да се договориме за термин.';T.en.wz_done_t='Thank you. We will call you shortly to agree on a time.';T.sq.wz_done_t="Faleminderit. Do t'ju telefonojmë së shpejti për të rënë dakord për termin.";
+T.mk.ml_h='Испратете порака';T.mk.ml_from='Вашата е-пошта';T.mk.ml_msg='Порака';T.mk.ml_send='Испрати';T.mk.ml_ok='Ви благодариме, пораката е испратена.';T.mk.ml_bad='Внесете е-пошта и порака.';T.mk.ml_err='Пораката не успеа да се испрати. Обидете се повторно.';T.en.ml_h='Send a message';T.en.ml_from='Your email';T.en.ml_msg='Message';T.en.ml_send='Send';T.en.ml_ok='Thank you, your message was sent.';T.en.ml_bad='Enter your email and a message.';T.en.ml_err='The message could not be sent. Please try again.';T.sq=T.sq||{};T.sq.ml_h='Dërgoni një mesazh';T.sq.ml_from='Emaili juaj';T.sq.ml_msg='Mesazhi';T.sq.ml_send='Dërgo';T.sq.ml_ok='Faleminderit, mesazhi u dërgua.';T.sq.ml_bad='Shkruani emailin dhe mesazhin.';T.sq.ml_err='Mesazhi nuk u dërgua. Provoni përsëri.';T.mk.wz_sending='Се испраќа пораката...';T.en.wz_sending='Sending your message...';T.sq.wz_sending='Mesazhi po dërgohet...';T.mk.wz_slow='Пораката е испратена. Ќе ве повикаме наскоро, а ако не ве контактираме во рок од еден работен ден, јавете се на 077 993 380.';T.en.wz_slow='Your message has been sent. We will call you shortly. If you do not hear from us within one working day, please call 077 993 380.';T.sq.wz_slow='Mesazhi u dërgua. Do t\'ju telefonojmë së shpejti. Nëse nuk ju kontaktojmë brenda një dite pune, na telefononi në 077 993 380.';T.mk.ml_slow='Пораката е испратена. Ќе ви одговориме наскоро.';T.en.ml_slow='Your message has been sent. We will reply shortly.';T.sq.ml_slow='Mesazhi u dërgua. Do t\'ju përgjigjemi së shpejti.';T.mk.wz_err='Пораката не успеа да се испрати. Јавете ни се на 077 993 380.';T.en.wz_err='Your message could not be sent. Please call us on 077 993 380.';T.sq=T.sq||{};T.sq.wz_err='Mesazhi nuk u dërgua. Na telefononi në 077 993 380.';T.mk.wz_done_t='Ви благодариме. Ќе ве повикаме наскоро за да се договориме за термин.';T.en.wz_done_t='Thank you. We will call you shortly to agree on a time.';T.sq.wz_done_t="Faleminderit. Do t'ju telefonojmë së shpejti për të rënë dakord për termin.";
 T.mk.skip='Прејди на содржината';T.en.skip='Skip to content';T.sq.skip='Kalo te përmbajtja';
 T.mk.menu='Мени';T.en.menu='Menu';T.sq.menu='Menyja';
 T.mk.ct_info_h='Контакт податоци';T.en.ct_info_h='Contact details';T.sq.ct_info_h='Të dhënat e kontaktit';
@@ -668,7 +669,6 @@ function render(){var t=T[lang];document.documentElement.lang=lang;
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.set;try{localStorage.setItem('lang',lang);}catch(e){}render();});});
 document.querySelectorAll('[data-h]').forEach(function(b){b.addEventListener('click',function(){hi=+b.dataset.h;render();});});
 document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){si=+b.dataset.s;render();});});
-document.querySelectorAll('.card .plus').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.card'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'( − )':'( + )';});});
 function fit(){var z=document.getElementById('zf');if(z)z.remove();var w=window.innerWidth;document.querySelectorAll('.topbar,.hero,.services,.whys,.reviews,.band,.about,.contact,.legal,.foot').forEach(function(h){h.style.zoom=(w>1224&&w<1440)?(w/1440):'';});}
 fit();window.addEventListener('resize',fit);
 if('IntersectionObserver' in window){document.documentElement.classList.add('lz');var lzo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');lzo.unobserve(e.target);}});},{rootMargin:'1400px 0px'});document.querySelectorAll('.card .ph,.rp,.ba .l,.aph,.chip i').forEach(function(e){lzo.observe(e);});}
@@ -706,10 +706,11 @@ render();
   if(step===3){if(sending)return;sending=true;var nx=document.getElementById('wz-next');nx.disabled=true;setT(document.getElementById('wz-note'),'wz_sending');show(4);nx.disabled=true;
    var fd={_subject:'Нова порака од сајтот Dentalend Plus',_template:'table',_captcha:'false',_honey:'',
     'Услуга':document.getElementById('sum-svc').textContent,'Име':document.getElementById('f-name').value.trim(),'Телефон':document.getElementById('f-phone').value.trim(),'Порака':document.getElementById('f-msg').value.trim()};
-   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)})
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw new Error('x');});})
+   var ac=new AbortController(),to=setTimeout(function(){ac.abort();},7000);
+   fetch(ENDPOINT,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)})
+    .then(function(r){clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw new Error('x');});})
     .then(function(){setT(document.getElementById('wz-note'),'wz_done_t');})
-    .catch(function(){setT(document.getElementById('wz-note'),'wz_err');})
+    .catch(function(e){clearTimeout(to);setT(document.getElementById('wz-note'),e&&e.name==='AbortError'?'wz_slow':'wz_err');})
     .then(function(){sending=false;nx.disabled=false;});
    return;}
   f.reset();['name','phone'].forEach(function(id){mark(id,false,'');});document.getElementById('h-ok').hidden=true;show(1);}
@@ -725,9 +726,10 @@ render();
  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var m=document.getElementById('ml-from').value.trim(),t=document.getElementById('ml-msg').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||t.length<2){say('ml_bad');return;}
   busy=true;btn.disabled=true;
-  fetch('https://formsubmit.co/ajax/iskrajodesign@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Порака од сајтот Dentalend Plus (е-пошта)',_template:'table',_captcha:'false',_replyto:m,'Е-пошта':m,'Порака':t})})
-  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0;});})
-  .then(function(){say('ml_ok');f.reset();}).catch(function(){say('ml_err');}).then(function(){busy=false;btn.disabled=false;});});})();
+  var ac=new AbortController(),to=setTimeout(function(){ac.abort();},7000);
+  fetch('https://formsubmit.co/ajax/iskrajodesign@gmail.com',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Порака од сајтот Dentalend Plus (е-пошта)',_template:'table',_captcha:'false',_replyto:m,'Е-пошта':m,'Порака':t})})
+  .then(function(r){clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0;});})
+  .then(function(){say('ml_ok');f.reset();}).catch(function(e){clearTimeout(to);if(e&&e.name==='AbortError'){say('ml_slow');f.reset();}else say('ml_err');}).then(function(){busy=false;btn.disabled=false;});});})();
 (function(){var g=document.querySelector('.rgrid'),pv=document.getElementById('rprev'),nx=document.getElementById('rnext');if(!g||!pv||!nx)return;
  function step(){var c=g.querySelector('.rc');return c?c.getBoundingClientRect().width+12:g.clientWidth;}
  function upd(){pv.disabled=g.scrollLeft<=2;nx.disabled=g.scrollLeft>=g.scrollWidth-g.clientWidth-2;}
